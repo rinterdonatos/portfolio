@@ -376,7 +376,7 @@
     <h2>Selected work</h2>
 
     <div class="reveal">
-    <div class="df-caption">df.projects: 5 rows × 4 columns</div>
+    <div class="df-caption">df.projects: 6 rows × 4 columns</div>
     <div class="df-wrap">
     <table class="df">
       <thead>
@@ -387,20 +387,24 @@
           <td>0</td><td>Mound HQ: Player Development & Recruiting Platform</td><td>SaaS / Baseball Analytics</td>
           <td><span class="tag">TrackMan</span><span class="tag">HitTrax</span><span class="tag">Blast</span><span class="tag">Video</span></td>
         </tr>
+        <tr onclick="document.getElementById('proj-rockfight').scrollIntoView({behavior:'smooth'})">
+          <td>1</td><td>Rock Fight Hoops: College Basketball Ratings & Predictions</td><td>Sports Analytics / Predictive Modeling</td>
+          <td><span class="tag">Regression</span><span class="tag">Simulation</span><span class="tag">Backtesting</span><span class="tag">Torvik / KenPom</span></td>
+        </tr>
         <tr onclick="document.getElementById('proj-1').scrollIntoView({behavior:'smooth'})">
-          <td>1</td><td>Golf Trip Scoring & Payouts Dashboard</td><td>Web App / Sports Analytics</td>
+          <td>2</td><td>Golf Trip Scoring & Payouts Dashboard</td><td>Web App / Sports Analytics</td>
           <td><span class="tag">Python</span><span class="tag">Firebase</span><span class="tag">Next.js</span><span class="tag">Vercel</span></td>
         </tr>
         <tr onclick="document.getElementById('proj-2').scrollIntoView({behavior:'smooth'})">
-          <td>2</td><td>Pitch Shape Lab: Stuff+ & MLB Comps</td><td>Baseball / Sports Analytics</td>
+          <td>3</td><td>Pitch Shape Lab: Stuff+ & MLB Comps</td><td>Baseball / Sports Analytics</td>
           <td><span class="tag">Statcast</span><span class="tag">Stuff+</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">Plotly</span></td>
         </tr>
         <tr onclick="document.getElementById('proj-3').scrollIntoView({behavior:'smooth'})">
-          <td>3</td><td>Reviewdle: Guess the Movie</td><td>Web App / Game Design</td>
+          <td>4</td><td>Reviewdle: Guess the Movie</td><td>Web App / Game Design</td>
           <td><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">TMDB API</span><span class="tag">Trakt API</span></td>
         </tr>
         <tr onclick="document.getElementById('proj-4').scrollIntoView({behavior:'smooth'})">
-          <td>4</td><td>Minimum Spanning Tree Library</td><td>Algorithms / C++</td>
+          <td>5</td><td>Minimum Spanning Tree Library</td><td>Algorithms / C++</td>
           <td><span class="tag">C++</span><span class="tag">STL</span><span class="tag">Kruskal's</span><span class="tag">Prim's</span></td>
         </tr>
       </tbody>
@@ -427,6 +431,28 @@
       </div>
       <div class="project-links">
         <a href="https://moundhq.com" target="_blank" rel="noopener">Live site →</a>
+      </div>
+    </div>
+
+    <!-- Rock Fight Hoops -->
+    <div class="project reveal" id="proj-rockfight">
+      <div class="project-head">
+        <div class="project-title">Rock Fight Hoops: College Basketball Ratings & Predictions</div>
+        <div class="project-domain">sports analytics / predictive modeling</div>
+      </div>
+      <p class="project-summary">Built and launched a men's Division I college basketball analytics site. Power rankings
+        rate every team's efficiency per 100 possessions, adjusted for opponent, venue, and pace, and blend the model's
+        net rating with Torvik, KenPom, and the NCAA NET. A regression on about 30 predictors projects the score of
+        every game on the daily slate, and each pick is graded against Vegas spreads and totals with a walk-forward
+        backtest. A matchup simulator plays games out possession by possession, and a bracketology page projects
+        the 76-team tournament field with seeds, odds, and the bubble.</p>
+      <div class="project-metrics">
+        <div class="metric"><span class="n">~30</span><span class="l">predictors in the game model</span></div>
+        <div class="metric"><span class="n">76</span><span class="l">team bracket projection, simulated</span></div>
+        <div class="metric"><span class="n">live</span><span class="l">daily predictions graded vs. Vegas</span></div>
+      </div>
+      <div class="project-links">
+        <a href="https://rockfightsports.com" target="_blank" rel="noopener">Live site →</a>
       </div>
     </div>
 
