@@ -1,677 +1,734 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Reed Interdonato, Data Analytics Engineer. Python, SQL, Power BI, and LLM-powered tools.">
-<title>Reed Interdonato | Data Analyst / Scientist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed Interdonato | Data Analytics Engineer</title>
+<meta name="description" content="Reed Interdonato, Data Analytics Engineer at RPOWER POS and William & Mary Data Science graduate. SQL, Python, Power BI, machine learning and five live data products.">
+<meta name="theme-color" content="#F5F1E8">
+<meta property="og:title" content="Reed Interdonato | Data Analytics Engineer">
+<meta property="og:description" content="I build the pipeline, the model, and the thing people actually use. Five live data products, one place.">
+<meta property="og:image" content="https://rinterdonatos.github.io/portfolio/assets/img/rockfight-desk.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317150F'/%3E%3Cpath d='M6 25 26 8' stroke='%23E0461E' stroke-width='2.4'/%3E%3Ccircle cx='10' cy='16' r='2.6' fill='%23F5F1E8'/%3E%3Ccircle cx='17' cy='19' r='2.6' fill='%23F5F1E8'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%23F5F1E8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#FAFAF8;
-    --surface:#FFFFFF;
-    --cell:#F3F4F7;
-    --cell-border:#E2E4EA;
-    --ink:#14171D;
-    --ink-soft:#5B616E;
-    --ink-faint:#7D8390;
-    --blue:#2454E8;
-    --blue-soft:rgba(36,84,232,0.08);
-    --green:#0C9A64;
-    --amber:#B86F06;
-    --coral:#D9433F;
-    --line:#E4E6EB;
-    --shadow:0 1px 2px rgba(20,23,29,0.04), 0 4px 16px rgba(20,23,29,0.05);
-    --shadow-lg:0 2px 4px rgba(20,23,29,0.05), 0 12px 32px rgba(20,23,29,0.09);
-    --radius:10px;
-    --radius-sm:6px;
-    --mono: 'JetBrains Mono', monospace;
-    --sans: 'Inter', sans-serif;
-    --display: 'Space Grotesk', sans-serif;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#0E1014; --surface:#15181E; --cell:#1A1E25; --cell-border:#272C35;
-      --ink:#ECEEF2; --ink-soft:#A3A9B5; --ink-faint:#7A818E;
-      --blue:#7B9BFF; --blue-soft:rgba(123,155,255,0.12); --green:#3DCB91; --amber:#E7A23B; --coral:#FF7A73;
-      --line:#242832;
-      --shadow:0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
-      --shadow-lg:0 2px 4px rgba(0,0,0,0.3), 0 12px 32px rgba(0,0,0,0.4);
-    }
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:72px;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;}
-  code{font-family:var(--mono);font-size:0.88em;background:var(--cell);border:1px solid var(--cell-border);
-    border-radius:4px;padding:1px 5px;}
-  ::selection{background:var(--blue);color:#fff;}
-  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px;}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
-  }
-
-  .wrap{max-width:1040px;margin:0 auto;padding:0 32px;}
-
-  /* ---------- NAV ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:color-mix(in srgb, var(--paper) 85%, transparent);
-    backdrop-filter:saturate(1.6) blur(10px);
-    -webkit-backdrop-filter:saturate(1.6) blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .navbar{
-    max-width:1040px;margin:0 auto;padding:14px 32px;position:relative;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .brand{
-    font-family:var(--mono);font-size:14px;font-weight:600;
-    display:flex;align-items:center;gap:10px;
-  }
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;
-    box-shadow:0 0 0 4px color-mix(in srgb, var(--green) 18%, transparent);animation:pulse 2.4s ease-in-out infinite;}
-  @keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb, var(--green) 0%, transparent);}}
-  nav ul{list-style:none;display:flex;gap:6px;font-family:var(--mono);font-size:13px;}
-  nav a{color:var(--ink-soft);padding:6px 12px;border-radius:999px;transition:color .15s, background .15s;}
-  nav a:hover{color:var(--ink);background:var(--cell);}
-  nav a.active{color:var(--blue);background:var(--blue-soft);}
-  .nav-toggle{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
-    font-family:var(--mono);font-size:12px;padding:7px 12px;color:var(--ink);cursor:pointer;}
-
-  @media (max-width:720px){
-    nav ul{display:none;}
-    .nav-toggle{display:block;}
-    nav ul.open{
-      display:flex;flex-direction:column;gap:2px;
-      position:absolute;top:100%;right:0;left:0;background:var(--paper);
-      border-bottom:1px solid var(--line);padding:10px 16px 16px;box-shadow:var(--shadow);
-    }
-    nav ul.open a{display:block;padding:10px 12px;}
-  }
-
-  /* ---------- SECTIONS ---------- */
-  section{padding:104px 0;border-bottom:1px solid var(--line);}
-  section:last-of-type{border-bottom:none;}
-  .eyebrow{
-    font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:0.06em;
-    display:flex;align-items:center;gap:10px;margin-bottom:14px;text-transform:uppercase;
-  }
-  .eyebrow::before{content:"";width:24px;height:2px;border-radius:2px;background:var(--blue);}
-  h2{font-family:var(--display);font-size:clamp(28px,4vw,36px);font-weight:600;
-    margin-bottom:36px;letter-spacing:-0.02em;line-height:1.15;}
-
-  /* ---------- CELL (notebook block) ---------- */
-  .cell{display:grid;grid-template-columns:72px minmax(0,1fr);margin-bottom:14px;}
-  .cell-io{font-family:var(--mono);font-size:12px;color:var(--blue);padding-top:16px;user-select:none;}
-  .cell-io.out{color:var(--coral);}
-  .cell-body{
-    background:var(--surface);
-    border:1px solid var(--cell-border);
-    border-left:3px solid var(--blue);
-    border-radius:var(--radius-sm);
-    padding:18px 22px;
-    box-shadow:var(--shadow);
-    overflow-x:auto;
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{padding:88px 0 104px;}
-  .hero > .cell:first-child .cell-body{font-family:var(--mono);font-size:14px;color:var(--ink-soft);line-height:1.8;white-space:nowrap;}
-  .hero .cell-body .kw{color:var(--blue);}
-  .hero .cell-body .str{color:var(--green);}
-  .hero-out .cell-body{background:transparent;border:none;box-shadow:none;padding:10px 0 0 2px;overflow:visible;}
-  .status-pill{
-    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
-    color:var(--green);background:color-mix(in srgb, var(--green) 10%, transparent);
-    border:1px solid color-mix(in srgb, var(--green) 25%, transparent);
-    padding:5px 12px;border-radius:999px;margin-bottom:20px;
-  }
-  .status-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
-  .hero h1{
-    font-family:var(--display);font-size:clamp(40px,7vw,68px);
-    font-weight:700;letter-spacing:-0.035em;line-height:1.02;margin-bottom:16px;
-  }
-  .hero .role{font-family:var(--mono);font-size:15px;color:var(--blue);margin-bottom:20px;}
-  .hero p.blurb{max-width:60ch;color:var(--ink-soft);font-size:17px;margin-bottom:32px;}
-  .hero-links{display:flex;gap:12px;flex-wrap:wrap;}
-  .btn{
-    font-family:var(--mono);font-size:13px;font-weight:500;padding:12px 20px;border-radius:999px;
-    border:1px solid var(--ink);transition:transform .15s, background .15s, border-color .15s, box-shadow .15s;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn:hover{transform:translateY(-1px);}
-  .btn.primary{background:var(--ink);color:var(--paper);box-shadow:var(--shadow);}
-  .btn.primary:hover{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:var(--shadow-lg);}
-  .btn.ghost{border-color:var(--cell-border);background:var(--surface);color:var(--ink);}
-  .btn.ghost:hover{border-color:var(--ink-soft);}
-
-  .blink{display:inline-block;width:0.12em;height:0.8em;background:var(--blue);border-radius:2px;
-    vertical-align:baseline;margin-left:8px;animation:blink 1.1s step-end infinite;}
-  @keyframes blink{50%{opacity:0;}}
-
-  /* ---------- ABOUT ---------- */
-  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start;}
-  @media (max-width:800px){.about-grid{grid-template-columns:1fr;gap:32px;}}
-  .about-grid p{color:var(--ink-soft);margin-bottom:16px;font-size:16.5px;}
-  .about-grid p:first-child{color:var(--ink);font-size:18px;}
-  .fact-table{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--cell-border);
-    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
-  .fact-row{display:flex;border-bottom:1px solid var(--cell-border);}
-  .fact-row:last-child{border-bottom:none;}
-  .fact-key{width:36%;flex-shrink:0;padding:13px 16px;background:var(--cell);color:var(--ink-faint);border-right:1px solid var(--cell-border);}
-  .fact-val{padding:13px 16px;}
-
-  /* ---------- PROJECTS INDEX (dataframe) ---------- */
-  .df-wrap{background:var(--surface);border:1px solid var(--cell-border);border-radius:var(--radius);
-    box-shadow:var(--shadow);margin-bottom:72px;overflow-x:auto;}
-  .df{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;}
-  .df-caption{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:10px;}
-  .df thead th{
-    text-align:left;padding:12px 16px;background:var(--cell);color:var(--ink-soft);
-    font-weight:500;font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;
-    border-bottom:1px solid var(--cell-border);
-  }
-  .df tbody td{padding:14px 16px;border-bottom:1px solid var(--cell-border);vertical-align:middle;}
-  .df tbody tr{transition:background .12s;}
-  .df tbody tr:hover{background:var(--blue-soft);cursor:pointer;}
-  .df tbody tr:last-child td{border-bottom:none;}
-  .df tbody td:first-child{color:var(--ink-faint);width:40px;}
-  .df tbody td:nth-child(2){font-weight:600;color:var(--ink);}
-  .df tbody td:nth-child(3){color:var(--ink-soft);white-space:nowrap;}
-  .tag{
-    display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;
-    background:var(--cell);border:1px solid var(--cell-border);margin:2px 4px 2px 0;color:var(--ink-soft);
-  }
-  @media (max-width:720px){ .df thead th:nth-child(3), .df tbody td:nth-child(3){display:none;} }
-
-  /* ---------- PROJECT DETAIL CARDS ---------- */
-  .project{
-    background:var(--surface);border:1px solid var(--cell-border);border-radius:var(--radius);
-    padding:36px 40px;margin-bottom:28px;box-shadow:var(--shadow);
-    transition:box-shadow .2s, border-color .2s, opacity .6s ease, transform .6s ease;position:relative;overflow:hidden;
-  }
-  .project::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);opacity:0;transition:opacity .2s;}
-  .project:hover{box-shadow:var(--shadow-lg);border-color:color-mix(in srgb, var(--blue) 30%, var(--cell-border));}
-  .project:hover::before{opacity:1;}
-  .project:last-child{margin-bottom:0;}
-  .project-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:4px;}
-  .project-title{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-0.015em;line-height:1.25;}
-  .project-domain{font-family:var(--mono);font-size:11.5px;color:var(--blue);background:var(--blue-soft);
-    padding:4px 10px;border-radius:999px;white-space:nowrap;}
-  .project-summary{color:var(--ink-soft);margin:14px 0 8px;max-width:72ch;}
-  .project-note{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin-top:16px;
-    padding-left:12px;border-left:2px solid var(--amber);}
-  .project-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0 4px;font-family:var(--mono);}
-  .metric{background:var(--cell);border:1px solid var(--cell-border);border-radius:var(--radius-sm);padding:14px 16px;}
-  .metric .n{font-family:var(--display);font-size:24px;font-weight:600;color:var(--ink);display:block;line-height:1.2;letter-spacing:-0.01em;}
-  .metric .l{font-size:11.5px;color:var(--ink-soft);line-height:1.4;display:block;margin-top:4px;}
-  .project-links{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;margin-top:22px;}
-  .project-links a{color:var(--blue);padding:8px 14px;border:1px solid color-mix(in srgb, var(--blue) 30%, transparent);
-    border-radius:999px;transition:background .15s, color .15s;}
-  .project-links a:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
-
-  .shot{display:block;margin:22px 0 6px;border:1px solid var(--cell-border);border-radius:var(--radius-sm);
-    box-shadow:var(--shadow);background:#fff;height:auto;}
-  .shot.wide{width:100%;max-width:720px;}
-  .shot.medium{width:100%;max-width:520px;}
-  .shot.square{width:100%;max-width:300px;}
-
-  /* ---------- SKILLS ---------- */
-  .skills-code{
-    font-family:var(--mono);font-size:13.5px;background:var(--surface);
-    border:1px solid var(--cell-border);border-left:3px solid var(--coral);border-radius:var(--radius);padding:26px 30px;
-    line-height:2;overflow-x:auto;box-shadow:var(--shadow);white-space:nowrap;
-  }
-  .sk-key{color:var(--coral);}
-  .sk-str{color:var(--green);}
-  .sk-brace{color:var(--ink-soft);}
-
-  /* ---------- TIMELINE ---------- */
-  .timeline{position:relative;padding-left:32px;}
-  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;
-    background:linear-gradient(var(--blue), var(--cell-border));border-radius:2px;}
-  .tl-item{position:relative;margin-bottom:36px;}
-  .tl-item:last-child{margin-bottom:0;}
-  .tl-item::before{
-    content:"";position:absolute;left:-32px;top:6px;width:12px;height:12px;
-    border-radius:50%;background:var(--paper);border:2px solid var(--blue);
-  }
-  .tl-item:first-child::before{background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft);}
-  .tl-date{font-family:var(--mono);font-size:12px;color:var(--blue);margin-bottom:4px;}
-  .tl-title{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:2px;letter-spacing:-0.01em;}
-  .tl-org{font-size:14.5px;color:var(--ink);margin-bottom:8px;font-weight:500;}
-  .tl-desc{font-size:15px;color:var(--ink-soft);max-width:66ch;}
-
-  /* ---------- CONTACT ---------- */
-  .contact-cell{
-    font-family:var(--mono);font-size:14px;background:var(--surface);
-    border:1px solid var(--cell-border);border-radius:var(--radius);padding:32px 36px;box-shadow:var(--shadow);
-    position:relative;overflow:hidden;
-  }
-  .contact-cell::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;
-    background:radial-gradient(var(--blue-soft), transparent 70%);pointer-events:none;}
-  .contact-cell .line{margin-bottom:10px;color:var(--ink-soft);overflow-wrap:anywhere;}
-  .contact-cell .prompt{color:var(--blue);margin-right:4px;}
-  .contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-family:var(--mono);font-size:13px;}
-  .contact-links a{color:var(--ink);background:var(--cell);border:1px solid var(--cell-border);
-    padding:9px 16px;border-radius:999px;transition:all .15s;}
-  .contact-links a:first-child{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-  .contact-links a:hover{color:#fff;background:var(--blue);border-color:var(--blue);transform:translateY(-1px);}
-
-  footer{padding:36px 0 48px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);
-    border-top:1px solid var(--line);}
-
-  /* ---------- REVEAL ANIMATION ---------- */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
-  .reveal.in{opacity:1;transform:translateY(0);}
-
-  @media (max-width:640px){
-    .wrap,.navbar{padding-left:16px;padding-right:16px;}
-    .cell{grid-template-columns:minmax(0,1fr);}
-    .cell-io{padding:0 0 6px;}
-    section{padding:64px 0;}
-    .hero{padding:48px 0 64px;}
-    .project{padding:24px 20px;}
-    .contact-cell{padding:24px 20px;}
-    .skills-code{padding:20px;font-size:12.5px;}
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="navbar">
-    <div class="brand"><span class="dot"></span>Reed_Interdonato.portfolio</div>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">menu</button>
-    <nav>
-      <ul id="navList">
-        <li><a href="#about">about</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#skills">skills</a></li>
-        <li><a href="#timeline">background</a></li>
-        <li><a href="#contact">contact</a></li>
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Reed Interdonato, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" fill="none" stroke="#17150F" stroke-width="1.5"/><path d="M5 26 27 7" stroke="#E0461E" stroke-width="2"/><circle cx="10" cy="17" r="2.4" fill="#17150F"/><circle cx="17" cy="19.5" r="2.4" fill="#17150F"/><circle cx="22" cy="10.5" r="2.4" fill="#17150F"/></svg>
+      <div><b>Reed Interdonato</b><span>data · analytics · software</span></div>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navList">
+        <li><a href="#launchpad"><sup>01</sup>Launchpad</a></li>
+        <li><a href="#projects"><sup>02</sup>Work</a></li>
+        <li><a href="#timeline"><sup>03</sup>Experience</a></li>
+        <li><a href="#skills"><sup>04</sup>Toolkit</a></li>
+        <li><a href="#about"><sup>05</sup>About</a></li>
+        <li><a href="#contact"><sup>06</sup>Contact</a></li>
       </ul>
     </nav>
+    <div class="nav-meta">
+      <span class="clock" id="clock"><i></i>Scottsdale, AZ</span>
+      <a class="resume" href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu<span></span></button>
+    </div>
   </div>
 </header>
 
-<div class="wrap">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Site menu">
+  <button class="sheet-close" id="sheetClose">Close ✕</button>
+  <ol>
+    <li><a href="#launchpad"><small>01</small>Launchpad</a></li>
+    <li><a href="#projects"><small>02</small>Work</a></li>
+    <li><a href="#timeline"><small>03</small>Experience</a></li>
+    <li><a href="#skills"><small>04</small>Toolkit</a></li>
+    <li><a href="#about"><small>05</small>About</a></li>
+    <li><a href="#contact"><small>06</small>Contact</a></li>
+  </ol>
+  <div class="sheet-foot">
+    <a class="go" href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span class="arr ne">↗</span></a>
+    <a class="go" href="mailto:rinterdonatos@gmail.com">rinterdonatos@gmail.com</a>
+  </div>
+</div>
 
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
-    <div class="cell">
-      <div class="cell-io">In [1]:</div>
-      <div class="cell-body">
-        <span class="kw">import</span> pandas <span class="kw">as</span> pd<br>
-        profile = pd.Series({<br>
-        &nbsp;&nbsp;<span class="str">"name"</span>: <span class="str">"Reed Interdonato"</span>,<br>
-        &nbsp;&nbsp;<span class="str">"role"</span>: <span class="str">"Data Analyst / Data Scientist"</span>,<br>
-        &nbsp;&nbsp;<span class="str">"status"</span>: <span class="str">"Open to Work"</span><br>
-        })<br>
-        profile
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-tag mono">
+          <span class="live">Open to analyst, data science &amp; solutions roles</span>
+          <span>Scottsdale, AZ · remote or relocation</span>
+        </div>
+        <h1><span class="ln">I build the pipeline,</span><span class="ln">the model, <span class="serif">and the</span></span><span class="ln serif"><span class="hl">thing people use.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 298 10"/></svg></span></span></h1>
+        <div class="hero-sub">
+          <div>
+            <p><strong>Reed Interdonato</strong>, Data Analytics Engineer at RPOWER POS and a William &amp; Mary Data Science graduate (May 2025). SQL, Python and Power BI at work; five live data products of my own.</p>
+            <div class="hero-actions">
+              <a class="go" href="#projects">See the work <span class="arr dn">↓</span></a>
+              <a class="go" href="#launchpad">Open the launchpad <span class="arr">→</span></a>
+              <a class="go" href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr ne">↗</span></a>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <figure class="fig rv d2" aria-labelledby="figCap">
+        <div class="fig-head">
+          <span class="caps" id="figCap">Fig. 01 · MLB pitch shapes, 2025</span>
+          <span class="caps muted" id="figN">n = 1,940</span>
+        </div>
+        <div class="fig-canvas" id="figCanvas">
+          <canvas id="pitchCanvas" role="img" aria-label="Scatter plot of 1,940 MLB pitch shapes by horizontal and induced vertical break, colored by pitch family, with 33 of Reed's own bullpen pitches circled."></canvas>
+          <div class="fig-tip" id="figTip"></div>
+        </div>
+        <div class="fig-foot">
+          <div class="seg" role="group" aria-label="Filter pitch family">
+            <button aria-pressed="true" data-g="-1">All</button>
+            <button aria-pressed="false" data-g="0">Fastball</button>
+            <button aria-pressed="false" data-g="2">Breaking</button>
+            <button aria-pressed="false" data-g="3">Offspeed</button>
+          </div>
+          <div class="legend mono">
+            <span><i style="background:#E0461E"></i>FB</span>
+            <span><i style="background:#C9962C"></i>CT</span>
+            <span><i style="background:#2B4BD8"></i>BRK</span>
+            <span><i style="background:#1D8A68"></i>OFF</span>
+            <span><i class="me"></i>My bullpen</span>
+          </div>
+        </div>
+      </figure>
     </div>
-    <div class="cell hero-out">
-      <div class="cell-io out">Out[1]:</div>
-      <div class="cell-body">
-        <div class="status-pill">Open to work · remote or relocation</div>
-        <h1>Reed Interdonato<span class="blink"></span></h1>
-        <div class="role">Data Analytics Engineer @ RPower · College of William and Mary Graduate</div>
-        <p class="blurb">Data Analytics Engineer with experience building Power BI dashboards, data workflows,
-          and backend analytics features using Python, SQL, and .NET. B.S. in Data Science from William & Mary
-          with hands-on experience transforming, validating, and visualizing data to support decision-making.
-          Brings strong technical foundations in analytics engineering, dashboard development, and
-          stakeholder-focused reporting.</p>
-        <div class="hero-links">
-          <a class="btn primary" href="#projects">View projects</a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
-          <a class="btn ghost" href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </div>
+
+  <div class="ticker" aria-label="Project numbers">
+    <div class="ticker-track">
+      <ul>
+        <li><b>707K</b><span>MLB pitches modeled</span></li>
+        <li><b>365</b><span>D-I teams rated daily</span></li>
+        <li><b>~30</b><span>predictors per game</span></li>
+        <li><b>1,617</b><span>movies · 5,500+ reviews</span></li>
+        <li><b>15</b><span>golfers synced in real time</span></li>
+        <li><b>3</b><span>data integrations, one platform</span></li>
+        <li><b>2</b><span>MST algorithms, 100% match</span></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><b>707K</b><span>MLB pitches modeled</span></li>
+        <li><b>365</b><span>D-I teams rated daily</span></li>
+        <li><b>~30</b><span>predictors per game</span></li>
+        <li><b>1,617</b><span>movies · 5,500+ reviews</span></li>
+        <li><b>15</b><span>golfers synced in real time</span></li>
+        <li><b>3</b><span>data integrations, one platform</span></li>
+        <li><b>2</b><span>MST algorithms, 100% match</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== LAUNCHPAD ============================== -->
+<section class="band" id="launchpad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>01 / Launchpad</b><span class="mono muted">Everything, live</span></div>
+      <h2 class="rv">Every product, <span class="serif">one click away.</span></h2>
+      <p class="lede rv d1">Five live products and one library. Open any of them right here without leaving the page, or jump to the case study behind it.</p>
+    </div>
+
+    <ol class="pad-list" id="padList">
+      <li class="pad-row rv" data-url="https://moundhq.com" data-shot="assets/img/moundhq-desk.webp" data-name="Mound HQ">
+        <span class="pad-num">01</span>
+        <div class="pad-name">Mound HQ<small>moundhq.com</small></div>
+        <img class="pad-thumb" src="assets/img/moundhq-desk.webp" alt="" loading="lazy" width="1440" height="900">
+        <p class="pad-desc">Player development and recruiting platform for baseball programs. Multi-tenant, with a portal for college coaches.</p>
+        <div class="pad-stack"><span class="st">Live · subscriptions sold</span><br>SaaS · TrackMan · HitTrax · Blast</div>
+        <div class="pad-act"><button class="btn line" data-open>Open here ⧉</button><a class="btn" href="#proj-0">Case ↓</a></div>
+      </li>
+      <li class="pad-row rv" data-url="https://rockfightsports.com" data-shot="assets/img/rockfight-desk.webp" data-name="Rock Fight Hoops">
+        <span class="pad-num">02</span>
+        <div class="pad-name">Rock Fight Hoops<small>rockfightsports.com</small></div>
+        <img class="pad-thumb" src="assets/img/rockfight-desk.webp" alt="" loading="lazy" width="1440" height="900">
+        <p class="pad-desc">College basketball power ratings, daily score predictions graded against Vegas, a matchup simulator and bracketology.</p>
+        <div class="pad-stack"><span class="st">Live · updates daily</span><br>Regression · Simulation · Backtesting</div>
+        <div class="pad-act"><button class="btn line" data-open>Open here ⧉</button><a class="btn" href="#proj-rockfight">Case ↓</a></div>
+      </li>
+      <li class="pad-row rv" data-url="https://rinterdonatos.github.io/pitching-dashboard/" data-shot="assets/img/pitchlab-desk.webp" data-name="Pitch Shape Lab">
+        <span class="pad-num">03</span>
+        <div class="pad-name">Pitch Shape Lab<small>rinterdonatos.github.io/pitching-dashboard</small></div>
+        <img class="pad-thumb" src="assets/img/pitchlab-desk.webp" alt="" loading="lazy" width="1440" height="900">
+        <p class="pad-desc">Turns a TrackMan bullpen export into a scouting report: Stuff+ grades and the five closest MLB comps for every pitch.</p>
+        <div class="pad-stack"><span class="st">Live · runs in the browser</span><br>Statcast · scikit-learn · Plotly</div>
+        <div class="pad-act"><button class="btn line" data-open>Open here ⧉</button><a class="btn" href="#proj-2">Case ↓</a></div>
+      </li>
+      <li class="pad-row rv" data-url="https://golf-scoring-app-three.vercel.app/" data-shot="assets/img/golf-money.webp" data-name="Golf Trip Scoring">
+        <span class="pad-num">04</span>
+        <div class="pad-name">Golf Trip Scoring<small>golf-scoring-app-three.vercel.app</small></div>
+        <img class="pad-thumb" src="assets/img/golf-money.webp" alt="" loading="lazy" width="1440" height="900">
+        <p class="pad-desc">Real-time scoring and payouts for a 15-player golf trip: four games scored at once, synced to every phone.</p>
+        <div class="pad-stack"><span class="st">Live</span><br>Next.js · Firebase · Vercel</div>
+        <div class="pad-act"><button class="btn line" data-open>Open here ⧉</button><a class="btn" href="#proj-1">Case ↓</a></div>
+      </li>
+      <li class="pad-row rv" data-url="https://reviewdle.live" data-shot="assets/img/reviewdle-desk.webp" data-name="Reviewdle">
+        <span class="pad-num">05</span>
+        <div class="pad-name">Reviewdle<small>reviewdle.live</small></div>
+        <img class="pad-thumb" src="assets/img/reviewdle-desk.webp" alt="" loading="lazy" width="1440" height="900">
+        <p class="pad-desc">A daily guess-the-movie game played from real reviews. Same puzzle for everyone, every day.</p>
+        <div class="pad-stack"><span class="st">Live · playable</span><br>Vanilla JS · TMDB · Trakt</div>
+        <div class="pad-act"><button class="btn line" data-open>Play here ⧉</button><a class="btn" href="#proj-3">Case ↓</a></div>
+      </li>
+      <li class="pad-row rv" data-shot="" data-name="Minimum Spanning Tree Library">
+        <span class="pad-num">06</span>
+        <div class="pad-name">MST Library<small>github.com/rinterdonatos</small></div>
+        <p class="pad-desc">Kruskal's and lazy Prim's from scratch in C++, on a custom union-find. Try both algorithms below.</p>
+        <div class="pad-stack"><span class="st repo">Repository</span><br>C++ · STL · Union-find</div>
+        <div class="pad-act"><a class="btn line" href="https://github.com/rinterdonatos/Minimum-Spanning-Tree" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="#proj-4">Demo ↓</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<!-- in-page browser -->
+<dialog class="viewer" id="viewer" aria-labelledby="vTitle">
+  <div class="v-bar">
+    <div class="v-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span class="sr-only" id="vTitle">Live preview</span>
+    <div class="v-url" id="vUrl">about:blank</div>
+    <div class="seg" role="group" aria-label="Preview size">
+      <button aria-pressed="true" data-size="desk">Desktop</button>
+      <button aria-pressed="false" data-size="phone">Phone</button>
+    </div>
+    <a id="vNew" href="#" target="_blank" rel="noopener">New tab ↗</a>
+    <button class="v-close" id="vClose">Close ✕</button>
+  </div>
+  <div class="v-stage" id="vStage">
+    <iframe class="v-frame" id="vFrame" title="Live preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="v-load" id="vLoad"><div class="bar"></div><span class="mono muted" id="vLoadTxt">Loading the live site…</span></div>
+  </div>
+</dialog>
+
+<!-- ============================== WORK ============================== -->
+<section class="band white" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>02 / Selected work</b><span class="mono muted">6 case studies</span></div>
+      <h2 class="rv">Problems, <span class="serif">solved in public.</span></h2>
+      <p class="lede rv d1">Each of these is built, shipped and running. The problem, what I made, the tools, and what came out of it.</p>
+    </div>
+
+    <!-- ---------- 01 MOUND HQ ---------- -->
+    <article class="case" id="proj-0">
+      <div class="case-top">
+        <span class="case-no">01</span>
+        <h3 class="case-title rv">Mound HQ <span class="serif">player development &amp; recruiting</span></h3>
+        <div class="case-links">
+          <a class="go" href="https://moundhq.com" target="_blank" rel="noopener">Live site <span class="arr ne">↗</span></a>
+          <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://moundhq.com" data-open-name="Mound HQ">Open here <span class="arr">⧉</span></button>
+        </div>
+        <p class="domain caps">SaaS · baseball analytics · founder</p>
+      </div>
+
+      <div class="stage grid-bg rv">
+        <span class="caption caps">moundhq.com · desktop + phone</span>
+        <div class="comp-mound">
+          <div class="frame lift">
+            <div class="frame-bar"><div class="v-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="addr">moundhq.com</span></div>
+            <div class="shot-wrap"><img src="assets/img/moundhq-desk.webp" alt="Mound HQ homepage: Track your progress, get discovered, with a velocity trend chart and a logged bullpen session" loading="lazy" width="1440" height="900"></div>
+          </div>
+          <div class="phone"><img src="assets/img/moundhq-mob.webp" alt="Mound HQ on a phone" loading="lazy" width="780" height="1688"></div>
+        </div>
+      </div>
+
+      <div class="spec rv">
+        <div><h4>Problem</h4><p>A program's information lives in five places: spreadsheets nobody reopens, video buried in camera rolls, and no path from a good bullpen to a college coach.</p></div>
+        <div><h4>What I built</h4><p>A multi-tenant platform where each program gets its own <strong>private, branded site</strong>, imports device data instead of re-typing it, and keeps every session and clip on one searchable timeline.</p></div>
+        <div><h4>Stack &amp; data</h4><ul class="stack"><li>multi-tenant SaaS</li><li>TrackMan</li><li>HitTrax</li><li>Blast</li><li>video timeline</li><li>auto charts</li></ul></div>
+        <div><h4>Result</h4><p><strong>Live</strong>, with a free 30-day trial. I sold subscriptions to baseball organizations myself, through direct outreach.</p></div>
+      </div>
+
+      <div class="diagram rv">
+        <div class="diagram-head"><h3>How data moves through Mound HQ</h3><span class="caps muted">Fig. 02 · system</span></div>
+        <div class="scroller">
+        <svg viewBox="0 0 1200 300" role="img" aria-label="Diagram: TrackMan, HitTrax, Blast and video flow into an import step, then into each program's private site, then into player timelines and an opt-in recruiting feed that college coaches search.">
+          <text class="col-lab" x="0" y="14">SOURCES</text><text class="col-lab" x="290" y="14">INGEST</text><text class="col-lab" x="560" y="14">TENANT</text><text class="col-lab" x="830" y="14">OUTPUT</text><text class="col-lab" x="1060" y="14">AUDIENCE</text>
+          <g class="node"><rect x="0" y="34" width="180" height="46"/><text x="14" y="55">TrackMan</text><text class="s" x="14" y="71">pitch data</text></g>
+          <g class="node"><rect x="0" y="94" width="180" height="46"/><text x="14" y="115">HitTrax</text><text class="s" x="14" y="131">hitting data</text></g>
+          <g class="node"><rect x="0" y="154" width="180" height="46"/><text x="14" y="175">Blast</text><text class="s" x="14" y="191">swing data</text></g>
+          <g class="node"><rect x="0" y="214" width="180" height="46"/><text x="14" y="235">Video</text><text class="s" x="14" y="251">bullpen · cage · game</text></g>
+          <path class="wire" d="M180 57 C 235 57, 235 147, 290 147 M180 117 C 235 117, 235 147, 290 147 M180 177 C 235 177, 235 147, 290 147 M180 237 C 235 237, 235 147, 290 147"/>
+          <path class="flow" d="M180 57 C 235 57, 235 147, 290 147 M180 237 C 235 237, 235 147, 290 147"/>
+          <g class="node acc"><rect x="290" y="118" width="200" height="58"/><text x="306" y="142">Import</text><text class="s" x="306" y="160">no re-typing numbers</text></g>
+          <path class="wire" d="M490 147 H 560"/><path class="flow" d="M490 147 H 560"/>
+          <g class="node hot"><rect x="560" y="112" width="210" height="70"/><text x="576" y="140">Program site</text><text class="s" x="576" y="158">private · branded</text><text class="s" x="576" y="172">own logins &amp; data</text></g>
+          <path class="wire" d="M770 147 C 800 147, 800 87, 830 87 M770 147 C 800 147, 800 207, 830 207"/>
+          <path class="flow" d="M770 147 C 800 147, 800 87, 830 87 M770 147 C 800 147, 800 207, 830 207"/>
+          <g class="node"><rect x="830" y="60" width="190" height="54"/><text x="846" y="83">Player timeline</text><text class="s" x="846" y="100">velocity trend per outing</text></g>
+          <g class="node acc"><rect x="830" y="180" width="190" height="54"/><text x="846" y="203">Recruiting feed</text><text class="s" x="846" y="220">players opt in</text></g>
+          <path class="wire" d="M1020 207 H 1060"/><path class="flow" d="M1020 207 H 1060"/>
+          <g class="node"><rect x="1060" y="180" width="140" height="54"/><text x="1074" y="203">College coaches</text><text class="s" x="1074" y="220">search · watch film</text></g>
+        </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 02 ROCK FIGHT ---------- -->
+    <article class="case" id="proj-rockfight">
+      <div class="case-top">
+        <span class="case-no">02</span>
+        <h3 class="case-title rv">Rock Fight Hoops <span class="serif">ratings &amp; predictions</span></h3>
+        <div class="case-links">
+          <a class="go" href="https://rockfightsports.com" target="_blank" rel="noopener">Live site <span class="arr ne">↗</span></a>
+          <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://rockfightsports.com" data-open-name="Rock Fight Hoops">Open here <span class="arr">⧉</span></button>
+        </div>
+        <p class="domain caps">Sports analytics · predictive modeling · men's D-I basketball</p>
+      </div>
+
+      <div class="split">
+        <div class="l8 rv">
+          <div class="tabs" role="tablist" aria-label="Rock Fight Hoops pages" id="rfTabs">
+            <button role="tab" aria-selected="true" data-img="assets/img/rockfight-desk.webp" data-note="Power rankings: every team's efficiency per 100 possessions, adjusted for opponent, venue and pace, next to Torvik, KenPom and NET.">Rankings</button>
+            <button role="tab" aria-selected="false" data-img="assets/img/rockfight-games.webp" data-note="The daily slate: a projected score, win probability, spread and total for every game, with injuries priced in.">Games</button>
+            <button role="tab" aria-selected="false" data-img="assets/img/rockfight-picks.webp" data-note="Pick analytics: where the model disagrees most with Vegas, and how every graded pick turned out.">Picks</button>
+            <button role="tab" aria-selected="false" data-img="assets/img/rockfight-bracket.webp" data-note="Bracketology: the projected tournament field with seeds and each team's odds, and a button that simulates the whole thing.">Bracket</button>
+            <button role="tab" aria-selected="false" data-img="assets/img/rockfight-matchup.webp" data-note="Matchup simulator: any two teams on any floor, played out possession by possession, with player availability toggles.">Matchup</button>
+            <button role="tab" aria-selected="false" data-img="assets/img/rockfight-model.webp" data-note="Method and testing: calibration of the win probabilities and the full-season backtest, published on the site.">Model</button>
+          </div>
+          <div class="frame">
+            <div class="frame-bar"><div class="v-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="addr" id="rfAddr">rockfightsports.com/#rankings</span></div>
+            <div class="shot-wrap"><img id="rfImg" src="assets/img/rockfight-desk.webp" alt="Rock Fight Hoops screenshot" loading="lazy" width="1440" height="900"></div>
+          </div>
+          <p class="tab-note" id="rfNote" aria-live="polite">Power rankings: every team's efficiency per 100 possessions, adjusted for opponent, venue and pace, next to Torvik, KenPom and NET.</p>
+        </div>
+        <div class="r4 rv d1">
+          <div class="nums" style="grid-template-columns:1fr 1fr;margin-top:0;border-top:1px solid var(--ink)">
+            <div><b data-count="365">365</b><span>D-I teams rated every day</span></div>
+            <div><b>~30</b><span>predictors in the game model</span></div>
+            <div><b data-count="1294">1,294</b><span>games backtested this season</span></div>
+            <div><b>72%</b><span>winners picked this season (928–366)</span></div>
+          </div>
+          <p class="src mono">Figures from the live Games and Model pages, Dec 18, 2026.</p>
+          <div class="spec" style="grid-template-columns:1fr;margin-top:28px">
+            <div><h4>Problem</h4><p>Public ratings each tell part of the story. I wanted one model that blends them, predicts every game, and is honest about how often it is right.</p></div>
+            <div style="padding-left:0;border-left:0;margin-top:18px;border-top:1px solid var(--rule)"><h4>Result</h4><p>A live site that publishes daily predictions, grades <strong>every pick against Vegas</strong> with a walk-forward backtest, and shows its own calibration.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram rv">
+        <div class="diagram-head"><h3>The model, end to end</h3><span class="caps muted">Fig. 03 · pipeline</span></div>
+        <div class="scroller">
+        <svg viewBox="0 0 1200 320" role="img" aria-label="Diagram: game results are adjusted for opponent, venue and pace, blended with Torvik, KenPom and NET into a power rating, fed to a regression with about 30 predictors, which produces daily projections graded against Vegas, a matchup simulator and bracketology.">
+          <text class="col-lab" x="0" y="14">INPUTS</text><text class="col-lab" x="290" y="14">RATING</text><text class="col-lab" x="560" y="14">MODEL</text><text class="col-lab" x="860" y="14">PUBLISHED DAILY</text>
+          <g class="node"><rect x="0" y="40" width="200" height="54"/><text x="14" y="63">Game results</text><text class="s" x="14" y="80">efficiency per 100 poss.</text></g>
+          <g class="node"><rect x="0" y="120" width="200" height="54"/><text x="14" y="143">Adjustments</text><text class="s" x="14" y="160">opponent · venue · pace</text></g>
+          <g class="node"><rect x="0" y="200" width="200" height="54"/><text x="14" y="223">Torvik · KenPom · NET</text><text class="s" x="14" y="240">outside ratings</text></g>
+          <path class="wire" d="M200 67 C 245 67, 245 147, 290 147 M200 147 H 290 M200 227 C 245 227, 245 147, 290 147"/>
+          <path class="flow" d="M200 67 C 245 67, 245 147, 290 147 M200 227 C 245 227, 245 147, 290 147"/>
+          <g class="node acc"><rect x="290" y="114" width="200" height="66"/><text x="306" y="140">Power rating</text><text class="s" x="306" y="158">blended net rating</text></g>
+          <path class="wire" d="M490 147 H 560"/><path class="flow" d="M490 147 H 560"/>
+          <g class="node hot"><rect x="560" y="108" width="230" height="78"/><text x="576" y="136">Score model</text><text class="s" x="576" y="154">regression, ~30 predictors</text><text class="s" x="576" y="170">+ injuries, home court</text></g>
+          <path class="wire" d="M790 147 C 825 147, 825 50, 860 50 M790 147 C 825 147, 825 120, 860 120 M790 147 C 825 147, 825 190, 860 190 M790 147 C 825 147, 825 260, 860 260"/>
+          <path class="flow" d="M790 147 C 825 147, 825 50, 860 50 M790 147 C 825 147, 825 190, 860 190"/>
+          <g class="node"><rect x="860" y="26" width="240" height="48"/><text x="874" y="47">Projections</text><text class="s" x="874" y="63">score · spread · total</text></g>
+          <g class="node acc"><rect x="860" y="96" width="240" height="48"/><text x="874" y="117">Graded vs Vegas</text><text class="s" x="874" y="133">walk-forward backtest</text></g>
+          <g class="node"><rect x="860" y="166" width="240" height="48"/><text x="874" y="187">Matchup simulator</text><text class="s" x="874" y="203">possession by possession</text></g>
+          <g class="node"><rect x="860" y="236" width="240" height="48"/><text x="874" y="257">Bracketology</text><text class="s" x="874" y="273">field, seeds, odds, bubble</text></g>
+        </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 03 PITCH SHAPE LAB ---------- -->
+    <article class="case" id="proj-2">
+      <div class="case-top">
+        <span class="case-no">03</span>
+        <h3 class="case-title rv">Pitch Shape Lab <span class="serif">Stuff+ &amp; MLB comps</span></h3>
+        <div class="case-links">
+          <a class="go" href="https://rinterdonatos.github.io/pitching-dashboard/" target="_blank" rel="noopener">Live lab <span class="arr ne">↗</span></a>
+          <a class="go" href="https://github.com/rinterdonatos/pitching-dashboard/tree/main/pitch-shape-lab" target="_blank" rel="noopener">GitHub code <span class="arr ne">↗</span></a>
+          <a class="go" href="https://rinterdonatos.github.io/pitching-dashboard/v1/" target="_blank" rel="noopener">Original v1 <span class="arr ne">↗</span></a>
+        </div>
+        <p class="domain caps">Baseball · machine learning · runs entirely in the browser</p>
+      </div>
+
+      <div class="split">
+        <div class="l7 rv">
+          <div class="frame lift">
+            <div class="frame-bar"><div class="v-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="addr">rinterdonatos.github.io/pitching-dashboard</span></div>
+            <img src="assets/img/pitch_shape_lab.webp" alt="Pitch Shape Lab report: pitches, top velocity, best pitch and its Stuff+, then the arsenal table with Stuff+ grades" loading="lazy" width="1200" height="900">
+          </div>
+        </div>
+        <div class="r5 rv d1">
+          <div class="diagram-head" style="margin-bottom:6px"><h3>My arsenal, graded</h3><span class="caps muted">Stuff+ · 100 = MLB avg</span></div>
+          <div class="scale" id="stuffScale">
+            <div class="scale-row"><span class="nm"><i style="background:#E0461E"></i>4-Seam</span><div class="track"><span class="avg"></span><span class="pt" data-v="104" style="background:#E0461E"></span></div><span class="v">104</span></div>
+            <div class="scale-row"><span class="nm"><i style="background:#C9962C"></i>Slider</span><div class="track"><span class="avg"></span><span class="pt" data-v="94" style="background:#C9962C"></span></div><span class="v">94</span></div>
+            <div class="scale-row"><span class="nm"><i style="background:#2B4BD8"></i>Curveball</span><div class="track"><span class="avg"></span><span class="pt" data-v="93" style="background:#2B4BD8"></span></div><span class="v">93</span></div>
+            <div class="scale-row"><span class="nm"><i style="background:#1D8A68"></i>Changeup</span><div class="track"><span class="avg"></span><span class="pt" data-v="90" style="background:#1D8A68"></span></div><span class="v">90</span></div>
+            <div class="scale-axis mono"><span></span><div><span>70</span><span>100</span><span>130</span></div><span></span></div>
+          </div>
+          <div class="nums">
+            <div><b>707K</b><span>2025 Statcast pitches</span></div>
+            <div><b>829</b><span>MLB pitchers in the reference</span></div>
+            <div><b>5</b><span>closest MLB comps per pitch</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec rv">
+        <div><h4>Problem</h4><p>Bullpen data tells you velocity and break, but not whether a pitch is any good. Pitchers want a grade and a big-league comparison.</p></div>
+        <div><h4>What I built</h4><p>Pulled the full 2025 season from Baseball Savant, oriented every pitch to the pitcher's arm side, and trained a <strong>gradient-boosted Stuff+ model</strong> (modeled on tjStuff+) to predict run value. The trees run in the browser, so changing pitcher or dates re-grades instantly.</p></div>
+        <div><h4>Stack &amp; data</h4><ul class="stack"><li>Statcast</li><li>pandas</li><li>scikit-learn</li><li>gradient boosting</li><li>Plotly</li><li>TrackMan CSV</li></ul></div>
+        <div><h4>Result</h4><p>A live lab: upload a TrackMan export, get a Stuff+ grade (100 = MLB average, 10 = one SD) and the five nearest MLB pitches on velocity, movement, spin, release and extension.</p></div>
+      </div>
+
+      <div class="diagram rv">
+        <div class="diagram-head"><h3>Before → after</h3><span class="caps muted">Fig. 04 · v1 vs. v2</span></div>
+        <div class="diptych">
+          <figure>
+            <figcaption class="mono"><b>v1 · original</b><span>440-pitch hand-built list</span></figcaption>
+            <div class="im"><img src="assets/pitch_shapes.png" alt="Version 1: a simple matplotlib scatter of pitch shapes by type" loading="lazy" width="500" height="500"></div>
+            <p class="mono muted" style="margin:0">Break only. Comparisons against a list I typed in.</p>
+          </figure>
+          <figure>
+            <figcaption class="mono"><b>v2 · Pitch Shape Lab</b><span>707K real Statcast pitches</span></figcaption>
+            <div class="im"><img src="assets/img/pitchlab-desk2.webp" alt="Version 2: movement profile of my pitches over every MLB pitcher's average pitch shape" loading="lazy" width="1440" height="900"></div>
+            <p class="mono muted" style="margin:0">Multi-feature comps, a Stuff+ grade, and every MLB arsenal behind it.</p>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 04 GOLF ---------- -->
+    <article class="case" id="proj-1">
+      <div class="case-top">
+        <span class="case-no">04</span>
+        <h3 class="case-title rv">Golf Trip Scoring <span class="serif">&amp; live payouts</span></h3>
+        <div class="case-links">
+          <a class="go" href="https://golf-scoring-app-three.vercel.app/" target="_blank" rel="noopener">Live app <span class="arr ne">↗</span></a>
+          <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://golf-scoring-app-three.vercel.app/" data-open-name="Golf Trip Scoring">Open here <span class="arr">⧉</span></button>
+        </div>
+        <p class="domain caps">Web app · real-time data · sports</p>
+      </div>
+
+      <div class="stage rv">
+        <span class="caption caps">Money tracker + leaderboard + phone home</span>
+        <div class="comp-golf" style="padding-top:30px">
+          <div class="stack-frames">
+            <div class="frame">
+              <div class="frame-bar"><div class="v-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="addr">golf-scoring-app-three.vercel.app/money</span></div>
+              <div class="shot-wrap"><img src="assets/img/golf-money.webp" alt="Money tracker: each player's skins, round placements, weekly placement, rollover and total winnings" loading="lazy" width="1440" height="900"></div>
+            </div>
+            <div class="frame">
+              <div class="frame-bar"><div class="v-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="addr">/leaderboard</span></div>
+              <div class="shot-wrap"><img src="assets/img/golf-leader.webp" alt="Leaderboard of combined net scores across all rounds, filterable by course" loading="lazy" width="1440" height="900"></div>
+            </div>
+          </div>
+          <div class="phone"><img src="assets/img/golf-mob.webp" alt="Golf tracker home screen on a phone" loading="lazy" width="780" height="1688"></div>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:clamp(40px,5vw,72px)">
+        <div class="l5 rv">
+          <div class="spec" style="grid-template-columns:1fr;margin-top:0">
+            <div><h4>Problem</h4><p>Fifteen players, four side games and a spreadsheet passed around after every round. Nobody knew who owed what until the trip was over.</p></div>
+            <div style="padding-left:0;border-left:0;margin-top:18px;border-top:1px solid var(--rule)"><h4>Result</h4><p>Scores synced to every phone the moment they were entered, so <strong>payouts were settled before anyone left the course</strong>.</p></div>
+            <div style="padding-left:0;border-left:0;margin-top:18px;border-top:1px solid var(--rule)"><h4>Stack</h4><ul class="stack"><li>Next.js</li><li>Firebase</li><li>Vercel</li><li>Python</li></ul></div>
+          </div>
+        </div>
+        <div class="r7 diagram rv d1" style="margin-top:0">
+          <div class="diagram-head"><h3>One entry, four games</h3><span class="caps muted">Fig. 05 · fan-out</span></div>
+          <div class="scroller"><svg viewBox="0 0 700 300" role="img" aria-label="Diagram: one score entry syncs through Firebase into four games at once (skins, net low round, low total for the week and a rolling hole-in-one pot), which feed a live leaderboard and money tracker on 15 phones.">
+            <g class="node hot"><rect x="0" y="122" width="150" height="56"/><text x="14" y="146">Score entry</text><text class="s" x="14" y="163">hole by hole</text></g>
+            <path class="wire" d="M150 150 H 205"/><path class="flow" d="M150 150 H 205"/>
+            <g class="node acc"><rect x="205" y="122" width="140" height="56"/><text x="219" y="146">Firebase</text><text class="s" x="219" y="163">real-time sync</text></g>
+            <path class="wire" d="M345 150 C 375 150, 375 36, 405 36 M345 150 C 375 150, 375 112, 405 112 M345 150 C 375 150, 375 188, 405 188 M345 150 C 375 150, 375 264, 405 264"/>
+            <path class="flow" d="M345 150 C 375 150, 375 36, 405 36 M345 150 C 375 150, 375 264, 405 264"/>
+            <g class="node"><rect x="405" y="14" width="150" height="44"/><text x="419" y="41">Skins</text></g>
+            <g class="node"><rect x="405" y="90" width="150" height="44"/><text x="419" y="117">Net low round</text></g>
+            <g class="node"><rect x="405" y="166" width="150" height="44"/><text x="419" y="193">Low total, week</text></g>
+            <g class="node"><rect x="405" y="242" width="150" height="44"/><text x="419" y="262">Hole-in-one pot</text><text class="s" x="419" y="277">rolling</text></g>
+            <path class="wire" d="M555 36 C 585 36, 585 150, 610 150 M555 112 C 585 112, 585 150, 610 150 M555 188 C 585 188, 585 150, 610 150 M555 264 C 585 264, 585 150, 610 150"/>
+            <g class="node"><rect x="610" y="118" width="90" height="64"/><text x="622" y="142">15</text><text class="s" x="622" y="158">phones,</text><text class="s" x="622" y="171">live</text></g>
+          </svg></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 05 REVIEWDLE ---------- -->
+    <article class="case" id="proj-3">
+      <div class="case-top">
+        <span class="case-no">05</span>
+        <h3 class="case-title rv">Reviewdle <span class="serif">guess the movie</span></h3>
+        <div class="case-links">
+          <a class="go" href="https://reviewdle.live" target="_blank" rel="noopener">Play it <span class="arr ne">↗</span></a>
+          <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://reviewdle.live" data-open-name="Reviewdle">Play here <span class="arr">⧉</span></button>
+        </div>
+        <p class="domain caps">Web app · game design · data sourcing</p>
+      </div>
+      <div class="split">
+        <div class="l5 rv">
+          <div class="stage" style="display:flex;justify-content:center;gap:24px;align-items:flex-end;background:#1B1922">
+            <div class="phone" style="max-width:240px;border-color:#2A2733"><img src="assets/img/reviewdle-mob.webp" alt="Reviewdle on a phone: the first review is revealed above six empty guess slots" loading="lazy" width="780" height="1688"></div>
+          </div>
+        </div>
+        <div class="r7 rv d1">
+          <p style="font-size:clamp(20px,1.9vw,27px);letter-spacing:-.025em;line-height:1.3;margin:0">One movie a day, six guesses, and every miss reveals another real review. Built as a single-page app with <span class="serif">zero</span> frontend frameworks.</p>
+          <div class="tiles" id="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="nums">
+            <div><b data-count="1617">1,617</b><span>movies in the dataset</span></div>
+            <div><b>5,500+</b><span>real reviews, TMDB + Trakt</span></div>
+            <div><b>0</b><span>frontend frameworks</span></div>
+          </div>
+          <div class="code" aria-label="Simplified sketch of the daily puzzle"><span class="c">// same puzzle for everyone, every day (the idea, simplified)</span>
+<span class="k">const</span> day   = todayISO();             <span class="c">// "2026-12-18"</span>
+<span class="k">const</span> seed  = hash(day);              <span class="c">// date-seeded hash</span>
+<span class="k">const</span> movie = movies[seed % movies.<span class="n">length</span>];</div>
+          <div class="spec" style="grid-template-columns:1fr 1fr">
+            <div><h4>Hard part</h4><p>Native HTML datalists crash mobile Safari with a list this large, so I wrote my own <strong>autocomplete</strong>.</p></div>
+            <div><h4>Shipped</h4><p>Decade-filtered random mode, streak tracking in localStorage, shareable results, my own domain, Open Graph and GitHub Pages deploy.</p></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- 06 MST ---------- -->
+    <article class="case" id="proj-4">
+      <div class="case-top">
+        <span class="case-no">06</span>
+        <h3 class="case-title rv">Minimum Spanning Tree <span class="serif">library, in C++</span></h3>
+        <div class="case-links">
+          <a class="go" href="https://github.com/rinterdonatos/Minimum-Spanning-Tree" target="_blank" rel="noopener">GitHub repo <span class="arr ne">↗</span></a>
+        </div>
+        <p class="domain caps">Algorithms · data structures · C++</p>
+      </div>
+      <div class="split">
+        <div class="l7 rv">
+          <div class="mst" id="mst">
+            <div class="mst-bar">
+              <span class="caps muted">Fig. 06 · try it, same graph, both algorithms</span>
+              <div class="btns">
+                <button class="btn" data-run="kruskal">Run Kruskal's</button>
+                <button class="btn line" data-run="prim">Run Prim's</button>
+                <button class="btn line" data-run="reset">Reset</button>
+              </div>
+            </div>
+            <svg id="mstSvg" viewBox="0 0 640 360" role="img" aria-label="Weighted graph of ten vertices. Run Kruskal's or Prim's algorithm to highlight the minimum spanning tree edge by edge."></svg>
+            <div class="mst-log" aria-live="polite"><span id="mstLog">Press run to build the tree one edge at a time.</span><b id="mstW"></b></div>
+          </div>
+        </div>
+        <div class="r5 rv d1">
+          <div class="spec" style="grid-template-columns:1fr;margin-top:0">
+            <div><h4>What I built</h4><p>Kruskal's and lazy Prim's from scratch, on a custom <strong>union-find</strong> with path compression and union by size, with STL priority queues for edge selection.</p></div>
+            <div style="padding-left:0;border-left:0;margin-top:18px;border-top:1px solid var(--rule)"><h4>Verified</h4><p>Checked against an independent reference implementation on multiple test graphs, then sped up Prim's by scanning adjacency lists instead of the full edge set.</p></div>
+          </div>
+          <div class="nums">
+            <div><b>2</b><span>MST algorithms</span></div>
+            <div><b style="font-size:clamp(26px,2.4vw,36px)">O(E log E)</b><span>lazy Prim complexity</span></div>
+            <div><b>100%</b><span>match vs. reference weights</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================== EXPERIENCE ============================== -->
+<section class="band" id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>03 / Experience</b><span class="mono muted">Work &amp; education</span></div>
+      <h2 class="rv">Where the data <span class="serif">meets the business.</span></h2>
+    </div>
+
+    <div class="job">
+      <div class="job-meta rv">
+        <p class="caps muted" style="margin:0 0 14px">Current role</p>
+        <h3>Data Analytics Engineer</h3>
+        <p class="org">RPOWER POS</p>
+        <p class="when mono">07/2025 — present · Scottsdale, AZ</p>
+      </div>
+      <div class="job-body">
+        <ol class="duties rv">
+          <li>Write SQL and Python to extract, clean and validate data.</li>
+          <li>Build input-driven Power BI dashboards for a 3–4 person management team, breaking down revenue and profitability by business unit and partner.</li>
+          <li>Work with historical revenue data across business units and partners, surfacing long-term trends across millions of parameter-based view combinations.</li>
+          <li>Designed a database that is integrated into the company's internal web application.</li>
+          <li>Work with the engineering team on reporting infrastructure.</li>
+          <li>Explore AI tools and apply them to technical work, with GitHub Copilot as a daily part of the workflow.</li>
+        </ol>
+
+        <div class="diagram rv" style="margin-top:44px">
+          <div class="diagram-head"><h3>How the work flows</h3><span class="caps muted">Fig. 07 · process, not company data</span></div>
+          <div class="scroller">
+          <svg viewBox="0 0 920 150" role="img" aria-label="Diagram: revenue history goes through SQL and Python extraction, cleaning and validation, into a database in the internal web app, into Power BI dashboards for the leadership team.">
+            <g class="node"><rect x="0" y="40" width="150" height="62"/><text x="12" y="64">Revenue history</text><text class="s" x="12" y="82">units · partners</text></g>
+            <path class="wire" d="M150 71 H 176"/><path class="flow" d="M150 71 H 176"/>
+            <g class="node acc"><rect x="176" y="40" width="196" height="62"/><text x="188" y="64">SQL + Python</text><text class="s" x="188" y="82">extract · clean · validate</text></g>
+            <path class="wire" d="M372 71 H 398"/><path class="flow" d="M372 71 H 398"/>
+            <g class="node"><rect x="398" y="40" width="196" height="62"/><text x="410" y="64">Database</text><text class="s" x="410" y="82">in the internal web app</text></g>
+            <path class="wire" d="M594 71 H 620"/><path class="flow" d="M594 71 H 620"/>
+            <g class="node hot"><rect x="620" y="40" width="160" height="62"/><text x="632" y="64">Power BI</text><text class="s" x="632" y="82">input-driven views</text></g>
+            <path class="wire" d="M780 71 H 806"/><path class="flow" d="M780 71 H 806"/>
+            <g class="node"><rect x="806" y="40" width="114" height="62"/><text x="818" y="64">Leadership</text><text class="s" x="818" y="82">decisions</text></g>
+          </svg>
+          </div>
+        </div>
+
+        <div class="dash rv">
+          <div class="dash-top"><span class="caps">Revenue explorer · sketch</span><span class="mono">Illustration only, not company data</span></div>
+          <div class="dash-grid">
+            <div>
+              <div class="slicers mono"><span class="on">Business unit ▾</span><span>Partner ▾</span><span>Period ▾</span><span>Metric: revenue ▾</span></div>
+              <svg viewBox="0 0 400 170" aria-hidden="true">
+                <g stroke="#D8D0BF" stroke-width="1"><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="160" x2="400" y2="160"/></g>
+                <g fill="#17150F">
+                  <rect class="bar" x="8" y="104" width="22" height="56"/><rect class="bar" x="40" y="96" width="22" height="64" style="transition-delay:.04s"/><rect class="bar" x="72" y="100" width="22" height="60" style="transition-delay:.08s"/><rect class="bar" x="104" y="86" width="22" height="74" style="transition-delay:.12s"/><rect class="bar" x="136" y="90" width="22" height="70" style="transition-delay:.16s"/><rect class="bar" x="168" y="76" width="22" height="84" style="transition-delay:.2s"/><rect class="bar" x="200" y="80" width="22" height="80" style="transition-delay:.24s"/><rect class="bar" x="232" y="66" width="22" height="94" style="transition-delay:.28s"/><rect class="bar" x="264" y="70" width="22" height="90" style="transition-delay:.32s"/><rect class="bar" x="296" y="58" width="22" height="102" style="transition-delay:.36s"/><rect class="bar" x="328" y="62" width="22" height="98" style="transition-delay:.4s"/>
+                  <rect class="bar" x="360" y="44" width="22" height="116" fill="#E0461E" style="transition-delay:.44s"/>
+                </g>
+                <path class="ln" d="M19 92 L51 88 L83 90 L115 78 L147 80 L179 68 L211 70 L243 58 L275 60 L307 50 L339 52 L371 36" fill="none" stroke="#2B4BD8" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="caps muted" style="margin:0 0 12px">Mix by unit</p>
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <g font-family="Geist Mono, monospace" font-size="9" fill="#857F73">
+                  <rect class="bar" x="0" y="8" width="150" height="16" fill="#17150F" style="transform-origin:left;transform-box:fill-box"/><text x="156" y="20">A</text>
+                  <rect class="bar" x="0" y="38" width="112" height="16" fill="#17150F" style="transform-origin:left;transform-box:fill-box"/><text x="118" y="50">B</text>
+                  <rect class="bar" x="0" y="68" width="86" height="16" fill="#E0461E" style="transform-origin:left;transform-box:fill-box"/><text x="92" y="80">C</text>
+                  <rect class="bar" x="0" y="98" width="54" height="16" fill="#17150F" style="transform-origin:left;transform-box:fill-box"/><text x="60" y="110">D</text>
+                  <rect class="bar" x="0" y="128" width="30" height="16" fill="#17150F" style="transform-origin:left;transform-box:fill-box"/><text x="36" y="140">E</text>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="eyebrow">01 · about</div>
-    <div class="about-grid">
-      <div class="reveal">
-        <p>I'm a recent William and Mary graduate with a background in athletics and teamwork. I like problems
-          where the interesting part isn't the model, it's figuring out what information actually matters, then
-          proving the answer with clean, reproducible analysis.</p>
-        <p>My toolkit centers on Python and SQL, with experience in data analysis, machine learning, statistical modeling, 
-          and data visualization. More recently I've been building LLM-powered tools with the Claude API and AI coding
-          agents. I enjoy building practical, user friendly tools, from interactive dashboards to web 
-          applications, that make data easier to understand and act on.</p>
-        <p>When I'm not working with data, I'm an assistant baseball coach, an avid movie fan, and someone who's always up for 
-          a good trivia night. I'm currently seeking analyst or junior data scientist opportunities where I can continue learning 
-          and make an impact through data.</p>
-      </div>
-      <div class="reveal fact-table">
-        <div class="fact-row"><div class="fact-key">location</div><div class="fact-val">Scottsdale, Arizona (Open to Remote or Relocation)</div></div>
-        <div class="fact-row"><div class="fact-key">education</div><div class="fact-val">Bachelors in Data Science, 2025</div></div>
-        <div class="fact-row"><div class="fact-key">focus</div><div class="fact-val">Data Analytics · Machine Learning · Dashboards · LLM Apps</div></div>
-        <div class="fact-row"><div class="fact-key">tools</div><div class="fact-val">Python · SQL · Power BI · Tableau</div></div>
-        <div class="fact-row"><div class="fact-key">availability</div><div class="fact-val">Immediate</div></div>
+    <div class="timeline">
+      <div class="tl rv"><span class="when mono">05/2025 — present</span><h4>Pitching Coach<small>Paradise Valley High School, Phoenix, AZ</small></h4><p>Individual and team instruction on mechanics, pitch design and in-game strategy, using velocity, spin rate and pitch shape to tailor a plan for each pitcher.</p></div>
+      <div class="tl rv"><span class="when mono">2021 — 05/2025</span><h4>B.S. in Data Science<small>College of William &amp; Mary, Williamsburg, VA</small></h4><p>Machine Learning, Data Structures, SQL &amp; Databases, Applied Statistics, Data Visualization. Graduated May 2025.</p></div>
+      <div class="tl rv"><span class="when mono">09/2023 — 09/2025</span><h4>Division I Student-Athlete<small>William &amp; Mary, Williamsburg, VA</small></h4><p>Year-round training and competition alongside a full course load: discipline, teamwork and time management.</p></div>
+      <div class="tl rv"><span class="when mono">09/2023 — present</span><h4>Delivery Partner<small>Uber Eats</small></h4><p>4.9+ customer rating, managing routes, real-time logistics and customer communication independently.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TOOLKIT ============================== -->
+<section class="band sand" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>04 / Toolkit</b><span class="mono muted">What I reach for</span></div>
+      <h2 class="rv">Tools, <span class="serif">and where they've shipped.</span></h2>
+    </div>
+    <div class="kit rv">
+      <div><h3>Languages <span>01</span></h3><ul><li>Python<small>daily</small></li><li>SQL<small>daily</small></li><li>R</li><li>C++<small>MST</small></li><li>.NET</li><li>JavaScript<small>Reviewdle</small></li></ul></div>
+      <div><h3>Data &amp; ML <span>02</span></h3><ul><li>pandas · NumPy</li><li>scikit-learn<small>Stuff+</small></li><li>Statistical modeling</li><li>ETL / data validation</li><li>PyTorch<small>coursework</small></li></ul></div>
+      <div><h3>Visualization &amp; BI <span>03</span></h3><ul><li>Power BI<small>daily</small></li><li>Tableau</li><li>Plotly</li><li>matplotlib · seaborn</li></ul></div>
+      <div><h3>AI engineering <span>04</span></h3><ul><li>Claude API</li><li>LLM-powered apps</li><li>Prompt engineering</li><li>Claude Code</li><li>GitHub Copilot<small>daily</small></li></ul></div>
+      <div><h3>Web &amp; product <span>05</span></h3><ul><li>Next.js<small>golf</small></li><li>Firebase<small>golf</small></li><li>FastAPI · REST</li><li>Playwright</li><li>HTML / CSS</li></ul></div>
+      <div><h3>Workflow <span>06</span></h3><ul><li>Git · GitHub</li><li>Vercel · GitHub Pages</li><li>Excel</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="band white" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx"><b>05 / About</b><span class="mono muted">The person</span></div>
+      <h2 class="rv">Pitcher, coach, <span class="serif">data person.</span></h2>
+    </div>
+    <div class="about">
+      <figure class="portrait rv" id="portrait">
+        <div class="ph">
+          <svg viewBox="0 0 400 500" role="img" aria-label="Illustration: a baseball's seams drawn as data contours">
+            <rect width="400" height="500" fill="#ECE5D6"/>
+            <g fill="none" stroke="#C6BCA7" stroke-width="1">
+              <circle cx="200" cy="250" r="60"/><circle cx="200" cy="250" r="100"/><circle cx="200" cy="250" r="140"/><circle cx="200" cy="250" r="180"/><circle cx="200" cy="250" r="220"/>
+            </g>
+            <circle cx="200" cy="250" r="118" fill="#FBF9F4" stroke="#17150F" stroke-width="1.5"/>
+            <path d="M132 156 C 175 200, 175 300, 132 344" fill="none" stroke="#E0461E" stroke-width="2.4"/>
+            <path d="M268 156 C 225 200, 225 300, 268 344" fill="none" stroke="#E0461E" stroke-width="2.4"/>
+            <g stroke="#E0461E" stroke-width="1.6">
+              <path d="M146 178 l12 -4 M156 198 l12 -3 M162 220 l12 -2 M164 242 l12 -1 M164 264 l12 1 M162 286 l12 2 M156 306 l12 3 M146 326 l12 4"/>
+              <path d="M254 178 l-12 -4 M244 198 l-12 -3 M238 220 l-12 -2 M236 242 l-12 -1 M236 264 l-12 1 M238 286 l-12 2 M244 306 l-12 3 M254 326 l-12 4"/>
+            </g>
+            <text x="24" y="470" font-family="Geist Mono, monospace" font-size="12" fill="#857F73">D-I pitcher · W&amp;M</text>
+          </svg>
+        </div>
+        <figcaption class="mono"><span>Reed Interdonato</span><span>Scottsdale, AZ</span></figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="big rv">I like problems where the interesting part isn't the model. It's figuring out <span class="serif">what information actually matters,</span> then proving it with clean, reproducible analysis.</p>
+        <p class="rv">I'm a William &amp; Mary Data Science graduate and a former Division I pitcher, so I've spent a lot of time on both sides of the data: generating it on the mound and making sense of it afterwards. My toolkit centers on Python and SQL, with data analysis, machine learning, statistical modeling and data visualization.</p>
+        <p class="rv">More recently I've been building LLM-powered tools with the Claude API and AI coding agents. I enjoy building practical, easy-to-use tools, from interactive dashboards to full web applications, that make data easier to understand and act on.</p>
+        <p class="rv">Off the clock I'm an assistant baseball coach, an avid movie fan and always up for a trivia night. I'm looking for analyst, junior data scientist and solutions roles where I can keep learning and make an impact through data.</p>
+        <dl class="facts rv">
+          <div><dt>Based</dt><dd>Scottsdale, Arizona</dd></div>
+          <div><dt>Open to</dt><dd>Remote or relocation</dd></div>
+          <div><dt>Education</dt><dd>B.S. Data Science, William &amp; Mary, 2025</dd></div>
+          <div><dt>Availability</dt><dd>Immediate</dd></div>
+          <div><dt>Focus</dt><dd>Analytics · ML · dashboards · LLM apps</dd></div>
+          <div><dt>Tools</dt><dd>Python · SQL · Power BI · Tableau</dd></div>
+        </dl>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ================= PROJECTS ================= -->
-  <section id="projects">
-    <div class="eyebrow">02 · projects</div>
-    <h2>Selected work</h2>
-
-    <div class="reveal">
-    <div class="df-caption">df.projects: 6 rows × 4 columns</div>
-    <div class="df-wrap">
-    <table class="df">
-      <thead>
-        <tr><th>#</th><th>project</th><th>domain</th><th>tools</th></tr>
-      </thead>
-      <tbody>
-        <tr onclick="document.getElementById('proj-0').scrollIntoView({behavior:'smooth'})">
-          <td>0</td><td>Mound HQ: Player Development & Recruiting Platform</td><td>SaaS / Baseball Analytics</td>
-          <td><span class="tag">TrackMan</span><span class="tag">HitTrax</span><span class="tag">Blast</span><span class="tag">Video</span></td>
-        </tr>
-        <tr onclick="document.getElementById('proj-rockfight').scrollIntoView({behavior:'smooth'})">
-          <td>1</td><td>Rock Fight Hoops: College Basketball Ratings & Predictions</td><td>Sports Analytics / Predictive Modeling</td>
-          <td><span class="tag">Regression</span><span class="tag">Simulation</span><span class="tag">Backtesting</span><span class="tag">Torvik / KenPom</span></td>
-        </tr>
-        <tr onclick="document.getElementById('proj-1').scrollIntoView({behavior:'smooth'})">
-          <td>2</td><td>Golf Trip Scoring & Payouts Dashboard</td><td>Web App / Sports Analytics</td>
-          <td><span class="tag">Python</span><span class="tag">Firebase</span><span class="tag">Next.js</span><span class="tag">Vercel</span></td>
-        </tr>
-        <tr onclick="document.getElementById('proj-2').scrollIntoView({behavior:'smooth'})">
-          <td>3</td><td>Pitch Shape Lab: Stuff+ & MLB Comps</td><td>Baseball / Sports Analytics</td>
-          <td><span class="tag">Statcast</span><span class="tag">Stuff+</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">Plotly</span></td>
-        </tr>
-        <tr onclick="document.getElementById('proj-3').scrollIntoView({behavior:'smooth'})">
-          <td>4</td><td>Reviewdle: Guess the Movie</td><td>Web App / Game Design</td>
-          <td><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">TMDB API</span><span class="tag">Trakt API</span></td>
-        </tr>
-        <tr onclick="document.getElementById('proj-4').scrollIntoView({behavior:'smooth'})">
-          <td>5</td><td>Minimum Spanning Tree Library</td><td>Algorithms / C++</td>
-          <td><span class="tag">C++</span><span class="tag">STL</span><span class="tag">Kruskal's</span><span class="tag">Prim's</span></td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-    </div>
-
-    <!-- Project 0 -->
-    <div class="project reveal" id="proj-0">
-      <div class="project-head">
-        <div class="project-title">Mound HQ: Player Development & Recruiting Platform</div>
-        <div class="project-domain">saas / baseball analytics</div>
+<!-- ============================== CONTACT ============================== -->
+<section class="contact" id="contact">
+  <svg class="field" viewBox="0 0 600 600" aria-hidden="true">
+    <g fill="none" stroke="#E0461E" stroke-width="1">
+      <path d="M300 560 L 60 320 L 300 80 L 540 320 Z" opacity=".55"/>
+      <path d="M300 560 L 150 410 M300 560 L 450 410" opacity=".35"/>
+      <circle cx="300" cy="320" r="26" opacity=".6"/>
+      <path d="M60 320 A 340 340 0 0 1 540 320" opacity=".3"/>
+      <path d="M10 270 A 410 410 0 0 1 590 270" opacity=".2"/>
+      <path d="M-40 220 A 480 480 0 0 1 640 220" opacity=".12"/>
+    </g>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <span class="caps">06 / Contact</span>
+    <h2>Let's build <br><span class="serif">something useful.</span></h2>
+    <a class="mail" href="mailto:rinterdonatos@gmail.com">rinterdonatos@gmail.com</a>
+    <div class="contact-grid">
+      <div><h4>Status</h4><p>Open to data analyst, data scientist and solutions roles.</p></div>
+      <div><h4>Location</h4><p>Scottsdale, Arizona. Open to remote or relocation.</p></div>
+      <div><h4>Elsewhere</h4>
+        <a href="https://linkedin.com/in/reed-interdonato-367477361" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/rinterdonatos" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <p class="project-summary">Designed and launched a multi-tenant web platform where baseball programs log every
-        pitching and hitting session in one place, and where college coaches come to find recruits. Programs
-        import TrackMan, HitTrax, and Blast data instead of re-typing numbers, upload bullpen, cage, and game video
-        to a searchable timeline, and get automatic velocity trend charts for every outing. Each organization gets
-        its own branded, private site with separate logins and data, and can opt individual players into a
-        recruiting feed that approved college coaches search, follow, and watch film from.</p>
-      <div class="project-metrics">
-        <div class="metric"><span class="n">3</span><span class="l">data integrations (TrackMan · HitTrax · Blast)</span></div>
-        <div class="metric"><span class="n">2</span><span class="l">portals (programs + college coaches)</span></div>
-        <div class="metric"><span class="n">live</span><span class="l">with free 30-day trial</span></div>
-      </div>
-      <div class="project-links">
-        <a href="https://moundhq.com" target="_blank" rel="noopener">Live site →</a>
+      <div><h4>Paper</h4>
+        <a href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a>
+        <a href="#launchpad">All projects ↑</a>
       </div>
     </div>
+  </div>
+</section>
+</main>
 
-    <!-- Rock Fight Hoops -->
-    <div class="project reveal" id="proj-rockfight">
-      <div class="project-head">
-        <div class="project-title">Rock Fight Hoops: College Basketball Ratings & Predictions</div>
-        <div class="project-domain">sports analytics / predictive modeling</div>
-      </div>
-      <p class="project-summary">Built and launched a men's Division I college basketball analytics site. Power rankings
-        rate every team's efficiency per 100 possessions, adjusted for opponent, venue, and pace, and blend the model's
-        net rating with Torvik, KenPom, and the NCAA NET. A regression on about 30 predictors projects the score of
-        every game on the daily slate, and each pick is graded against Vegas spreads and totals with a walk-forward
-        backtest. A matchup simulator plays games out possession by possession, and a bracketology page projects
-        the 76-team tournament field with seeds, odds, and the bubble.</p>
-      <div class="project-metrics">
-        <div class="metric"><span class="n">~30</span><span class="l">predictors in the game model</span></div>
-        <div class="metric"><span class="n">76</span><span class="l">team bracket projection, simulated</span></div>
-        <div class="metric"><span class="n">live</span><span class="l">daily predictions graded vs. Vegas</span></div>
-      </div>
-      <div class="project-links">
-        <a href="https://rockfightsports.com" target="_blank" rel="noopener">Live site →</a>
-      </div>
-    </div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Reed Interdonato</span>
+    <span>Set in Geist &amp; Instrument Serif · hosted on GitHub Pages</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-    <!-- Project 1 -->
-    <div class="project reveal" id="proj-1">
-      <div class="project-head">
-        <div class="project-title">Golf Trip Scoring & Payouts Dashboard</div>
-        <div class="project-domain">web app / sports analytics</div>
-      </div>
-      <p class="project-summary">Built and shipped a live scoring app for a 15-player golf road trip, replacing a manual
-        spreadsheet with a real-time dashboard. It scored four simultaneous games at once (skins, net low round,
-        low total for the week, and a rolling hole-in-one bonus pot) and let players pick dynamic courses and tee
-        boxes as the trip moved between stops. Scores synced instantly across everyone's phones via Firebase, with
-        a live leaderboard and running money dashboard so payouts were settled before anyone left the course.</p>
-      <img class="shot wide" src="assets/money_tracker.png" alt="Screenshot of the live money tracker showing each player's skins, round placements, weekly placement, and total winnings" width="1024" height="451" loading="lazy">
-      <div class="project-metrics">
-        <div class="metric"><span class="n">15</span><span class="l">players tracked</span></div>
-        <div class="metric"><span class="n">4</span><span class="l">scoring formats live at once</span></div>
-        <div class="metric"><span class="n">real-time</span><span class="l">sync via Firebase</span></div>
-      </div>
-      <div class="project-links">
-        <a href="https://golf-scoring-app-three.vercel.app/" target="_blank" rel="noopener">Live app →</a>
-      </div>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="project reveal" id="proj-2">
-      <div class="project-head">
-        <div class="project-title">Pitch Shape Lab: Stuff+ & MLB Comps</div>
-        <div class="project-domain">baseball / sports analytics</div>
-      </div>
-      <p class="project-summary">Turns a TrackMan bullpen export into a scouting-style report on every pitch. Pulled the
-        full 2025 Statcast season from Baseball Savant (707K pitches, 829 pitchers), normalized every pitch to the
-        pitcher's arm side so lefties and righties compare directly, and built a reference of each MLB pitcher's
-        arsenal. Each of your pitches gets its five closest MLB comps on velocity, induced vertical break, horizontal
-        break, spin, release height and extension, along with how those comps actually performed (whiff rate, run
-        value). A Stuff+ model modeled on tjStuff+ (gradient-boosted, trained on every 2025 MLB pitch to predict
-        expected run value) grades each pitch from its average velocity, movement, spin, release and separation off
-        the fastball; the trees run in the browser, so switching pitchers or date ranges re-grades instantly.</p>
-      <img class="shot wide" src="assets/pitch_shape_lab.png" alt="Pitch Shape Lab report showing the arsenal table with predicted whiff rates and the movement profile against every MLB pitch" width="1200" height="1180" loading="lazy">
-      <div class="project-metrics">
-        <div class="metric"><span class="n">707K</span><span class="l">MLB pitches (2025 Statcast)</span></div>
-        <div class="metric"><span class="n">Stuff+</span><span class="l">100 = MLB average, 10 = 1 SD</span></div>
-        <div class="metric"><span class="n">5</span><span class="l">MLB comps per pitch</span></div>
-      </div>
-      <p class="project-note">
-        Rebuilt from my original 440-pitch comparison tool: real Statcast data instead of a hand-built list,
-        multi-feature comps instead of break alone, and a Stuff+ grade instead of shape only.
-      </p>
-      <div class="project-links">
-        <a href="https://rinterdonatos.github.io/pitching-dashboard/" target="_blank" rel="noopener">Live lab: switch pitchers, filter dates →</a>
-        <a href="https://github.com/rinterdonatos/pitching-dashboard/tree/main/pitch-shape-lab" target="_blank" rel="noopener">GitHub code →</a>
-        <a href="https://rinterdonatos.github.io/pitching-dashboard/v1/" target="_blank" rel="noopener">Original v1 dashboard →</a>
-      </div>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="project reveal" id="proj-3">
-      <div class="project-head">
-        <div class="project-title">Reviewdle: Guess the Movie</div>
-        <div class="project-domain">web app / game design</div>
-      </div>
-      <p class="project-summary">A daily Wordle-style guessing game where you identify a movie from a sequence of
-        real reviews. I built it as a single-page vanilla JavaScript app on top of a dataset of over 1,600 movies
-        and 5,500+ real reviews sourced from the TMDB and Trakt APIs, with a date-seeded hash so every player gets
-        the same daily puzzle. It includes a custom-built autocomplete (native HTML datalists crash on mobile
-        Safari with a dataset this large, so I wrote my own), decade-filtered random mode, localStorage-backed
-        win/streak tracking, and Wordle-style shareable results. Bought the domain, wrote the full Open Graph and
-        favicon setup, and deployed it myself via GitHub Pages.</p>
-      <img class="shot medium" src="assets/reviewdle-preview.png" alt="Reviewdle title card: Guess the movie from its reviews, six guesses, each miss reveals another review" width="1200" height="630" loading="lazy">
-      <div class="project-metrics">
-        <div class="metric"><span class="n">1,617</span><span class="l">movies in the dataset</span></div>
-        <div class="metric"><span class="n">5,500+</span><span class="l">real reviews sourced</span></div>
-        <div class="metric"><span class="n">0</span><span class="l">frontend frameworks used</span></div>
-      </div>
-      <div class="project-links">
-        <a href="https://reviewdle.live" target="_blank" rel="noopener">Live app →</a>
-      </div>
-    </div>
-
-    <!-- Project 4 -->
-    <div class="project reveal" id="proj-4">
-      <div class="project-head">
-        <div class="project-title">Minimum Spanning Tree Library</div>
-        <div class="project-domain">algorithms / C++</div>
-      </div>
-      <p class="project-summary">Implemented Kruskal's and lazy Prim's algorithms from scratch in C++ to find
-        minimum spanning trees on weighted, undirected graphs, built on top of a custom union-find structure
-        with path compression and union by size, and STL priority queues for edge selection. Verified correctness
-        against an independent reference implementation across multiple test graphs, then optimized Prim's
-        implementation to scan adjacency lists instead of the full edge set, cutting unnecessary work per vertex.</p>
-      <div class="project-metrics">
-        <div class="metric"><span class="n">2</span><span class="l">MST algorithms implemented</span></div>
-        <div class="metric"><span class="n">O(E log E)</span><span class="l">lazy Prim complexity</span></div>
-        <div class="metric"><span class="n">100%</span><span class="l">match vs. reference MST weights</span></div>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/rinterdonatos/Minimum-Spanning-Tree" target="_blank" rel="noopener">GitHub repo →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section id="skills">
-    <div class="eyebrow">03 · skills</div>
-    <h2>Toolkit</h2>
-    <div class="skills-code reveal">
-<span class="sk-brace">skills = {</span><br>
-&nbsp;&nbsp;<span class="sk-key">"languages"</span>: [<span class="sk-str">"Python"</span>, <span class="sk-str">"SQL"</span>, <span class="sk-str">"R"</span>, <span class="sk-str">"C++"</span>, <span class="sk-str">".NET"</span>],<br>
-&nbsp;&nbsp;<span class="sk-key">"data_analytics"</span>: [<span class="sk-str">"pandas"</span>, <span class="sk-str">"numpy"</span>, <span class="sk-str">"scikit-learn"</span>, <span class="sk-str">"data modeling"</span>, <span class="sk-str">"ETL/ELT"</span>, <span class="sk-str">"data validation"</span>],<br>
-&nbsp;&nbsp;<span class="sk-key">"visualization"</span>: [<span class="sk-str">"Tableau"</span>, <span class="sk-str">"Power BI"</span>, <span class="sk-str">"matplotlib"</span>, <span class="sk-str">"seaborn"</span>],<br>
-&nbsp;&nbsp;<span class="sk-key">"ml_coursework"</span>: [<span class="sk-str">"PyTorch"</span>, <span class="sk-str">"NLP fundamentals"</span>],<br>
-&nbsp;&nbsp;<span class="sk-key">"ai_engineering"</span>: [<span class="sk-str">"Claude API"</span>, <span class="sk-str">"prompt engineering"</span>, <span class="sk-str">"Claude Code"</span>, <span class="sk-str">"LLM-powered apps"</span>],<br>
-&nbsp;&nbsp;<span class="sk-key">"web_automation"</span>: [<span class="sk-str">"Playwright"</span>, <span class="sk-str">"FastAPI"</span>, <span class="sk-str">"REST APIs"</span>],<br>
-&nbsp;&nbsp;<span class="sk-key">"other"</span>: [<span class="sk-str">"Git"</span>, <span class="sk-str">"GitHub Copilot"</span>, <span class="sk-str">"Excel"</span>]<br>
-<span class="sk-brace">}</span>
-    </div>
-  </section>
-
-  <!-- ================= TIMELINE ================= -->
-  <section id="timeline">
-    <div class="eyebrow">04 · background</div>
-    <h2>Education & experience</h2>
-    <div class="timeline reveal">
-      <div class="tl-item">
-        <div class="tl-date">07/2025 to Current</div>
-        <div class="tl-title">Data Analytics Engineer</div>
-        <div class="tl-org">RPower</div>
-        <div class="tl-desc">Build dynamic, input-driven Power BI dashboards for a 3-4 person internal management
-          team, breaking down revenue and profitability by business unit and partner and surfacing long-term
-          trends across millions of parameter-based view combinations. Use GitHub Copilot daily as part of a
-          professional AI-assisted development workflow.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">05/2025 to Current</div>
-        <div class="tl-title">Pitching Coach</div>
-        <div class="tl-org">Paradise Valley High School, Phoenix, AZ</div>
-        <div class="tl-desc">Provide individual and team pitching instruction on mechanics, pitch design, and in-game
-          strategy, using data-driven feedback like velocity, spin rate, and pitch shape to tailor development
-          plans for each pitcher.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2021 to 2025</div>
-        <div class="tl-title">B.S. in Data Science</div>
-        <div class="tl-org">College of William & Mary, Williamsburg, VA</div>
-        <div class="tl-desc">Relevant coursework: Machine Learning, Data Structures, SQL & Databases, Applied
-          Statistics, Data Visualization. Graduated May 2025.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">09/2023 to 09/2025</div>
-        <div class="tl-title">Student-Athlete</div>
-        <div class="tl-org">William & Mary, Williamsburg, VA</div>
-        <div class="tl-desc">Competed in Division I collegiate athletics while maintaining a full academic course
-          load, building discipline, teamwork, and time management through year-round training and competition.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">09/2023 to Current</div>
-        <div class="tl-title">Delivery Partner</div>
-        <div class="tl-org">Uber Eats, Williamsburg, VA</div>
-        <div class="tl-desc">Delivered safe and efficient transportation with a 4.9+ customer rating, managing
-          routes, real-time logistics, and customer communication independently.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact">
-    <div class="eyebrow">05 · contact</div>
-    <h2>Let's talk</h2>
-    <div class="contact-cell reveal">
-      <div class="line"><span class="prompt">&gt;</span> status: open to Data Analyst / Data Scientist roles</div>
-      <div class="line"><span class="prompt">&gt;</span> email: rinterdonatos@gmail.com</div>
-      <div class="line"><span class="prompt">&gt;</span> location: Scottsdale, Arizona (open to remote or relocation)</div>
-      <div class="contact-links">
-        <a href="mailto:rinterdonatos@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/reed-interdonato-367477361" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/rinterdonatos" target="_blank" rel="noopener">GitHub</a>
-        <a href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<footer>© 2026 Reed Interdonato · built with pandas-brained affection</footer>
-
-<script>
-  // mobile nav toggle
-  const toggle = document.getElementById('navToggle');
-  const list = document.getElementById('navList');
-  toggle.addEventListener('click', () => {
-    const open = list.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-  });
-  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    list.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
-
-  // highlight current section in nav
-  const navLinks = [...list.querySelectorAll('a')];
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section[id]').forEach(sec => spy.observe(sec));
-
-  // scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
-
+<script src="js/site.js" defer></script>
 </body>
 </html>
