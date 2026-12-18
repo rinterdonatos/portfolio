@@ -68,51 +68,26 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="hero-tag mono">
-          <span class="live">Open to analyst, data science &amp; solutions roles</span>
-          <span>Scottsdale, AZ · remote or relocation</span>
-        </div>
-        <h1><span class="ln">I build the pipeline,</span><span class="ln">the model, <span class="serif">and the</span></span><span class="ln serif"><span class="hl">thing people use.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 4, 140 4, 298 10"/></svg></span></span></h1>
-        <div class="hero-sub">
-          <div>
-            <div class="hero-id">
-              <img src="assets/img/reed.jpg" alt="Reed Interdonato" width="160" height="160">
-              <p><strong>Reed Interdonato</strong>, Data Analytics Engineer at RPOWER POS and a William &amp; Mary Data Science graduate (May 2025). SQL, Python and Power BI at work; five live data products of my own.</p>
-            </div>
-            <div class="hero-actions">
-              <a class="go" href="#projects">See the work <span class="arr dn">↓</span></a>
-              <a class="go" href="#launchpad">Open the launchpad <span class="arr">→</span></a>
-              <a class="go" href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr ne">↗</span></a>
-            </div>
-          </div>
+        <p class="hero-tag"><span class="live">Open to analyst, data science and solutions roles</span><span>Scottsdale, AZ · remote or relocation</span></p>
+        <h1>I build the pipeline, the model, and the product people use.</h1>
+        <p class="hero-lede">I'm Reed Interdonato, a Data Analytics Engineer at RPOWER POS and a William &amp; Mary Data Science graduate. I write SQL and Python, build Power BI dashboards for leadership, and run five live data products of my own.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">See the work</a>
+          <a class="btn line" href="#launchpad">Open the launchpad</a>
+          <a class="go" href="assets/Reed_Interdonato_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span class="arr ne">↗</span></a>
         </div>
       </div>
 
-      <figure class="fig rv d2" aria-labelledby="figCap">
-        <div class="fig-head">
-          <span class="caps" id="figCap">Fig. 01 · MLB pitch shapes, 2025</span>
-          <span class="caps muted" id="figN">n = 1,940</span>
-        </div>
-        <div class="fig-canvas" id="figCanvas">
-          <canvas id="pitchCanvas" role="img" aria-label="Scatter plot of 1,940 MLB pitch shapes by horizontal and induced vertical break, colored by pitch family, with 33 of Reed's own bullpen pitches circled."></canvas>
-          <div class="fig-tip" id="figTip"></div>
-        </div>
-        <div class="fig-foot">
-          <div class="seg" role="group" aria-label="Filter pitch family">
-            <button aria-pressed="true" data-g="-1">All</button>
-            <button aria-pressed="false" data-g="0">Fastball</button>
-            <button aria-pressed="false" data-g="2">Breaking</button>
-            <button aria-pressed="false" data-g="3">Offspeed</button>
-          </div>
-          <div class="legend mono">
-            <span><i style="background:#E0461E"></i>FB</span>
-            <span><i style="background:#C9962C"></i>CT</span>
-            <span><i style="background:#2B4BD8"></i>BRK</span>
-            <span><i style="background:#1D8A68"></i>OFF</span>
-            <span><i class="me"></i>My bullpen</span>
-          </div>
-        </div>
-      </figure>
+      <div class="hero-photos rv d1">
+        <figure class="hp-main">
+          <img src="assets/img/reed-wm.webp" alt="Reed Interdonato in his official William &amp; Mary baseball roster photo" width="1080" height="1440" fetchpriority="high">
+          <figcaption><b>Then</b> Right-handed pitcher, William &amp; Mary Baseball</figcaption>
+        </figure>
+        <figure class="hp-now">
+          <img src="assets/img/reed.jpg" alt="Reed Interdonato, LinkedIn profile photo" width="170" height="170">
+          <figcaption><b>Now</b> Data Analytics Engineer</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 
@@ -140,12 +115,52 @@
   </div>
 </section>
 
+<!-- ============================== FIGURE ============================== -->
+<section class="band figband" id="figure">
+  <div class="wrap">
+    <div class="fig-split">
+      <div class="fig-copy">
+        <p class="eyebrow">Fig. 01 · A small example of how I work</p>
+        <h2 class="rv">Every MLB pitch shape, and my own bullpen</h2>
+        <p class="rv">Each faint dot is one MLB pitcher's average pitch from the 2025 Statcast season, 1,940 in all, colored by pitch family. The circled dots are 33 of my own bullpen pitches, run through Pitch Shape Lab.</p>
+        <p class="rv">Hover a dot for its numbers, or filter by pitch family.</p>
+        <a class="go" href="#proj-2">How Pitch Shape Lab works <span class="arr dn">↓</span></a>
+      </div>
+      <figure class="fig rv" aria-labelledby="figCap">
+        <div class="fig-head">
+          <span class="caps" id="figCap">Fig. 01 · MLB pitch shapes, 2025</span>
+          <span class="caps muted" id="figN">n = 1,940</span>
+        </div>
+        <div class="fig-canvas" id="figCanvas">
+          <canvas id="pitchCanvas" role="img" aria-label="Scatter plot of 1,940 MLB pitch shapes by horizontal and induced vertical break, colored by pitch family, with 33 of Reed's own bullpen pitches circled."></canvas>
+          <div class="fig-tip" id="figTip"></div>
+        </div>
+        <div class="fig-foot">
+          <div class="seg" role="group" aria-label="Filter pitch family">
+            <button aria-pressed="true" data-g="-1">All</button>
+            <button aria-pressed="false" data-g="0">Fastball</button>
+            <button aria-pressed="false" data-g="2">Breaking</button>
+            <button aria-pressed="false" data-g="3">Offspeed</button>
+          </div>
+          <div class="legend mono">
+            <span><i style="background:#E0461E"></i>FB</span>
+            <span><i style="background:#C9962C"></i>CT</span>
+            <span><i style="background:#2B4BD8"></i>BRK</span>
+            <span><i style="background:#1D8A68"></i>OFF</span>
+            <span><i class="me"></i>My bullpen</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============================== LAUNCHPAD ============================== -->
 <section class="band" id="launchpad">
   <div class="wrap">
     <div class="sec-head">
       <div class="idx"><b>01 / Launchpad</b><span class="mono muted">Everything, live</span></div>
-      <h2 class="rv">Every product, <span class="serif">one click away.</span></h2>
+      <h2 class="rv">Every product, one click away</h2>
       <p class="lede rv d1">Five live products and one library. Open any of them right here without leaving the page, or jump to the case study behind it.</p>
     </div>
 
@@ -226,7 +241,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="idx"><b>02 / Selected work</b><span class="mono muted">6 case studies</span></div>
-      <h2 class="rv">Problems, <span class="serif">solved in public.</span></h2>
+      <h2 class="rv">Selected work</h2>
       <p class="lede rv d1">Each of these is built, shipped and running. The problem, what I made, the tools, and what came out of it.</p>
     </div>
 
@@ -234,7 +249,8 @@
     <article class="case" id="proj-0">
       <div class="case-top">
         <span class="case-no">01</span>
-        <h3 class="case-title rv">Mound HQ <span class="serif">player development &amp; recruiting</span></h3>
+        <h3 class="case-title rv">Mound HQ</h3>
+        <p class="case-sub">player development &amp; recruiting</p>
         <div class="case-links">
           <a class="go" href="https://moundhq.com" target="_blank" rel="noopener">Live site <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://moundhq.com" data-open-name="Mound HQ">Open here <span class="arr">⧉</span></button>
@@ -289,7 +305,8 @@
     <article class="case" id="proj-rockfight">
       <div class="case-top">
         <span class="case-no">02</span>
-        <h3 class="case-title rv">Rock Fight Hoops <span class="serif">ratings &amp; predictions</span></h3>
+        <h3 class="case-title rv">Rock Fight Hoops</h3>
+        <p class="case-sub">ratings &amp; predictions</p>
         <div class="case-links">
           <a class="go" href="https://rockfightsports.com" target="_blank" rel="noopener">Live site <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://rockfightsports.com" data-open-name="Rock Fight Hoops">Open here <span class="arr">⧉</span></button>
@@ -356,7 +373,8 @@
     <article class="case" id="proj-2">
       <div class="case-top">
         <span class="case-no">03</span>
-        <h3 class="case-title rv">Pitch Shape Lab <span class="serif">Stuff+ &amp; MLB comps</span></h3>
+        <h3 class="case-title rv">Pitch Shape Lab</h3>
+        <p class="case-sub">Stuff+ &amp; MLB comps</p>
         <div class="case-links">
           <a class="go" href="https://rinterdonatos.github.io/pitching-dashboard/" target="_blank" rel="noopener">Live lab <span class="arr ne">↗</span></a>
           <a class="go" href="https://github.com/rinterdonatos/pitching-dashboard/tree/main/pitch-shape-lab" target="_blank" rel="noopener">GitHub code <span class="arr ne">↗</span></a>
@@ -417,7 +435,8 @@
     <article class="case" id="proj-1">
       <div class="case-top">
         <span class="case-no">04</span>
-        <h3 class="case-title rv">Golf Trip Scoring <span class="serif">&amp; live payouts</span></h3>
+        <h3 class="case-title rv">Golf Trip Scoring</h3>
+        <p class="case-sub">&amp; live payouts</p>
         <div class="case-links">
           <a class="go" href="https://golf-scoring-app-three.vercel.app/" target="_blank" rel="noopener">Live app <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://golf-scoring-app-three.vercel.app/" data-open-name="Golf Trip Scoring">Open here <span class="arr">⧉</span></button>
@@ -473,7 +492,8 @@
     <article class="case" id="proj-3">
       <div class="case-top">
         <span class="case-no">05</span>
-        <h3 class="case-title rv">Reviewdle <span class="serif">guess the movie</span></h3>
+        <h3 class="case-title rv">Reviewdle</h3>
+        <p class="case-sub">guess the movie</p>
         <div class="case-links">
           <a class="go" href="https://reviewdle.live" target="_blank" rel="noopener">Play it <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://reviewdle.live" data-open-name="Reviewdle">Play here <span class="arr">⧉</span></button>
@@ -487,7 +507,7 @@
           </div>
         </div>
         <div class="r7 rv d1">
-          <p style="font-size:clamp(20px,1.9vw,27px);letter-spacing:-.025em;line-height:1.3;margin:0">One movie a day, six guesses, and every miss reveals another real review. Built as a single-page app with <span class="serif">zero</span> frontend frameworks.</p>
+          <p style="font-size:clamp(20px,1.9vw,27px);letter-spacing:-.025em;line-height:1.3;margin:0">One movie a day, six guesses, and every miss reveals another real review. Built as a single-page app with zero frontend frameworks.</p>
           <div class="tiles" id="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="nums">
             <div><b data-count="1617">1,617</b><span>movies in the dataset</span></div>
@@ -510,7 +530,8 @@
     <article class="case" id="proj-4">
       <div class="case-top">
         <span class="case-no">06</span>
-        <h3 class="case-title rv">Minimum Spanning Tree <span class="serif">library, in C++</span></h3>
+        <h3 class="case-title rv">Minimum Spanning Tree</h3>
+        <p class="case-sub">library, in C++</p>
         <div class="case-links">
           <a class="go" href="https://github.com/rinterdonatos/Minimum-Spanning-Tree" target="_blank" rel="noopener">GitHub repo <span class="arr ne">↗</span></a>
         </div>
@@ -552,7 +573,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="idx"><b>03 / Experience</b><span class="mono muted">Work &amp; education</span></div>
-      <h2 class="rv">Where the data <span class="serif">meets the business.</span></h2>
+      <h2 class="rv">Experience</h2>
     </div>
 
     <div class="job">
@@ -634,7 +655,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="idx"><b>04 / Toolkit</b><span class="mono muted">What I reach for</span></div>
-      <h2 class="rv">Tools, <span class="serif">and where they've shipped.</span></h2>
+      <h2 class="rv">Toolkit</h2>
     </div>
     <div class="kit rv">
       <div><h3>Languages <span>01</span></h3><ul><li>Python<small>daily</small></li><li>SQL<small>daily</small></li><li>R</li><li>C++<small>MST</small></li><li>.NET</li><li>JavaScript<small>Reviewdle</small></li></ul></div>
@@ -652,70 +673,81 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="idx"><b>05 / About</b><span class="mono muted">The person</span></div>
-      <h2 class="rv">Pitcher, coach, <span class="serif">data person.</span></h2>
+      <h2 class="rv">Pitcher, golfer, data person</h2>
     </div>
-    <div class="about">
-      <figure class="portrait rv">
-        <div class="ph">
-          <img src="assets/img/reed-wm.webp" alt="Reed Interdonato's official William &amp; Mary baseball roster headshot" width="720" height="960" loading="lazy">
-          <span class="tag-wm"><b>RHP</b> William &amp; Mary Baseball</span>
-        </div>
-        <figcaption class="mono"><span>Official W&amp;M roster photo</span><a href="https://tribeathletics.com/sports/baseball/roster/reed-interdonato/17820" target="_blank" rel="noopener">Roster page ↗</a></figcaption>
-      </figure>
-      <div class="about-copy">
-        <p class="big rv">I like problems where the interesting part isn't the model. It's figuring out <span class="serif">what information actually matters,</span> then proving it with clean, reproducible analysis.</p>
-        <p class="rv">I pitched for William &amp; Mary while earning my Data Science degree, so I've spent a lot of time on both sides of the data: generating it on the mound and making sense of it afterwards. Today I write SQL and Python, build Power BI dashboards, and build LLM-powered tools with the Claude API.</p>
-        <p class="rv">I'm looking for analyst, junior data scientist and solutions roles where I can keep learning and make an impact through data.</p>
-        <dl class="facts rv">
+
+    <div class="about-intro">
+      <p class="about-big rv">I like problems where the interesting part isn't the model. It's figuring out what information actually matters, then proving it with clean, reproducible analysis.</p>
+      <div class="about-side rv d1">
+        <p>I pitched for William &amp; Mary while earning my Data Science degree, so I've spent a lot of time on both sides of the data: generating it on the mound and making sense of it afterwards.</p>
+        <dl class="facts">
           <div><dt>Based</dt><dd>Scottsdale, Arizona</dd></div>
           <div><dt>Open to</dt><dd>Remote or relocation</dd></div>
-          <div><dt>Education</dt><dd>B.S. Data Science, William &amp; Mary, 2025</dd></div>
+          <div><dt>Education</dt><dd>B.S. Data Science, W&amp;M, 2025</dd></div>
           <div><dt>Availability</dt><dd>Immediate</dd></div>
         </dl>
       </div>
     </div>
 
-    <div class="off rv">
-      <div class="off-head"><h3>Off the clock</h3><span class="mono muted">Three things I'd talk about all day</span></div>
-      <div class="off-grid">
-        <article class="off-card">
-          <span class="off-no">01 · Baseball</span>
-          <h4>Division I pitcher</h4>
-          <p>Right-handed pitcher at William &amp; Mary and a 4x CAA Commissioner's Academic Honor Roll pick. These days I coach pitchers at Paradise Valley High School.</p>
-          <svg class="off-viz" viewBox="0 0 260 150" role="img" aria-label="My four pitches plotted by movement: fastball up and to the arm side, changeup arm side, slider and curveball glove side and down.">
-            <g stroke="#D8D0BF" stroke-width="1"><line x1="20" y1="75" x2="240" y2="75"/><line x1="130" y1="8" x2="130" y2="142"/></g>
-            <g font-family="Inter, sans-serif" font-size="11" font-weight="600">
-              <circle cx="165" cy="28" r="9" fill="#E0461E"/><text x="179" y="32" fill="#17150F">4-seam 91.5</text>
-              <circle cx="183" cy="45" r="9" fill="#1D8A68"/><text x="197" y="49" fill="#17150F">CH</text>
-              <circle cx="116" cy="70" r="9" fill="#C9962C"/><text x="100" y="74" text-anchor="end" fill="#17150F">SL</text>
-              <circle cx="108" cy="104" r="9" fill="#2B4BD8"/><text x="92" y="108" text-anchor="end" fill="#17150F">CU</text>
-            </g>
-            <text x="240" y="146" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#857F73">my arsenal, by movement</text>
-          </svg>
+    <div class="life">
+      <figure class="life-photo rv">
+        <img src="assets/img/golf-trip.webp" alt="Reed Interdonato and his group on a coastal golf green, the ocean behind them" width="900" height="1600" loading="lazy">
+        <figcaption><span class="chip">Off the clock</span><b>On the course</b><span>Golf is where most of my free time goes.</span></figcaption>
+      </figure>
+
+      <div class="life-cards">
+        <article class="life-card golf rv">
+          <p class="off-no">Golf</p>
+          <h3>Scratch golfer</h3>
+          <p>I play to a 0.0 handicap, and golf is the hobby I spend the most time on. On a 15-player trip I got tired of the spreadsheet, so I built a live scoring and payouts app that settled every bet before we left the course.</p>
+          <a class="go" href="#proj-1">See the golf app <span class="arr dn">↓</span></a>
         </article>
-        <article class="off-card">
-          <span class="off-no">02 · Golf</span>
-          <h4>Scratch golfer</h4>
-          <p>Golf is where most of my free time goes. It's also why the trip scoring app exists: I wanted the money settled before we left the 18th green.</p>
-          <div class="hcp" aria-label="Handicap index zero, scratch">
-            <div><b>0.0</b><span>handicap</span></div>
-            <svg viewBox="0 0 180 110" aria-hidden="true">
-              <path d="M8 100 C 40 70, 60 80, 90 52 S 140 30, 168 24" fill="none" stroke="#1D8A68" stroke-width="22" stroke-linecap="round" opacity=".18"/>
-              <path class="shot" d="M14 98 C 50 40, 110 20, 152 30" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <ellipse cx="156" cy="30" rx="20" ry="10" fill="#1D8A68" opacity=".35"/>
-              <line x1="158" y1="30" x2="158" y2="6" stroke="#17150F" stroke-width="1.5"/>
-              <path d="M158 6 L172 11 L158 16 Z" fill="#E0461E"/>
-              <circle cx="14" cy="98" r="3.5" fill="#FBF9F4" stroke="#17150F"/>
-            </svg>
-          </div>
+        <article class="life-card rv d1">
+          <p class="off-no">Baseball</p>
+          <h3>Division I pitcher</h3>
+          <p>Right-handed pitcher at William &amp; Mary and a 4x CAA Commissioner's Academic Honor Roll pick. Now I coach pitchers at Paradise Valley High School.</p>
+          <a class="go" href="https://tribeathletics.com/sports/baseball/roster/reed-interdonato/17820" target="_blank" rel="noopener">W&amp;M roster page <span class="arr ne">↗</span></a>
         </article>
-        <article class="off-card trivia" id="trivia">
-          <span class="off-no">03 · Trivia</span>
-          <h4>Try a round</h4>
+        <article class="life-card trivia rv d2" id="trivia">
+          <p class="off-no">Trivia</p>
+          <h3>Try a round</h3>
           <p class="tq" id="tq">Loading question…</p>
           <div class="ta" id="ta"></div>
-          <div class="tfoot mono"><span id="tscore">0 / 0</span><button id="tnext" type="button">Next question →</button></div>
+          <div class="tfoot"><span id="tscore">0 / 0</span><button id="tnext" type="button">Next question →</button></div>
         </article>
+      </div>
+    </div>
+
+    <div class="putt rv" id="golf-game">
+      <div class="putt-head">
+        <div>
+          <p class="off-no">Play a round</p>
+          <h3>Three holes on the practice green</h3>
+          <p class="muted">Drag back from anywhere on the green to aim, then let go to putt. The farther you pull, the harder you hit. On a keyboard: arrows aim and set power, space putts.</p>
+        </div>
+        <div class="putt-hud" aria-live="polite">
+          <div><span>Hole</span><b id="gHole">1 / 3</b></div>
+          <div><span>Par</span><b id="gPar">2</b></div>
+          <div><span>Strokes</span><b id="gStrokes">0</b></div>
+        </div>
+      </div>
+      <div class="putt-stage">
+        <canvas id="golfCanvas" tabindex="0" aria-label="Mini golf green. Drag back from anywhere to aim and set power, release to putt. Keyboard: left and right arrows aim, up and down arrows set power, space to putt."></canvas>
+        <div class="putt-power" aria-hidden="true"><i id="gPow"></i></div>
+        <div class="putt-msg" id="gMsg" role="status"></div>
+      </div>
+      <div class="putt-foot">
+        <table class="card" aria-label="Scorecard">
+          <thead><tr><th>Hole</th><th>1</th><th>2</th><th>3</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><th>Par</th><td>2</td><td>3</td><td>3</td><td>8</td></tr>
+            <tr><th>You</th><td id="s0">–</td><td id="s1">–</td><td id="s2">–</td><td id="sT">–</td></tr>
+          </tbody>
+        </table>
+        <div class="putt-btns">
+          <button class="btn line" type="button" id="gRetry">Replay hole</button>
+          <button class="btn" type="button" id="gNew">New round</button>
+        </div>
       </div>
     </div>
   </div>
@@ -735,11 +767,11 @@
   </svg>
   <div class="wrap" style="position:relative">
     <span class="caps">06 / Contact</span>
-    <h2>Let's build <br><span class="serif">something useful.</span></h2>
+    <h2>Let's build something useful.</h2>
     <a class="mail" href="mailto:rinterdonatos@gmail.com">rinterdonatos@gmail.com</a>
     <div class="contact-grid">
       <div><h4>Status</h4><p>Open to data analyst, data scientist and solutions roles.</p></div>
-      <div><h4>Location</h4><p>Scottsdale, Arizona. Open to remote or relocation.</p></div>
+      <div><h4>Phone &amp; location</h4><a href="tel:+16027369299">(602) 736-9299</a><p>Scottsdale, Arizona. Open to remote or relocation.</p></div>
       <div><h4>Elsewhere</h4>
         <a href="https://linkedin.com/in/reed-interdonato-367477361" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/rinterdonatos" target="_blank" rel="noopener">GitHub ↗</a>
@@ -756,11 +788,12 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Reed Interdonato</span>
-    <span>Set in Plus Jakarta Sans &amp; Inter · hosted on GitHub Pages</span>
+    <span>Plus Jakarta Sans for headings, Inter for text · hosted on GitHub Pages</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
 <script src="js/site.js" defer></script>
+<script src="js/golf.js" defer></script>
 </body>
 </html>
