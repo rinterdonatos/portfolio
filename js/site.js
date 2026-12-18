@@ -317,33 +317,4 @@
     }));
   }
 
-  /* ---------------- trivia ---------------- */
-  const Q = [
-    ['How far is the pitching rubber from the back of home plate?', ['60 ft 6 in', '58 ft', '62 ft 3 in'], 0],
-    ['William & Mary received its royal charter in which year?', ['1776', '1693', '1701'], 1],
-    ['Which film won Best Picture at the 1995 Academy Awards?', ['Pulp Fiction', 'The Shawshank Redemption', 'Forrest Gump'], 2],
-    ['In golf, what is one stroke under par on a hole called?', ['Birdie', 'Eagle', 'Bogey'], 0],
-    ['What does the "S" in SQL stand for?', ['Simple', 'Structured', 'Standard'], 1],
-    ['How many outs are in a full nine-inning game for one team?', ['24', '27', '30'], 1]
-  ];
-  const tq = $('#tq');
-  if (tq) {
-    let qi = 0, right = 0, asked = 0;
-    const ta = $('#ta'), score = $('#tscore');
-    const show = () => {
-      const [q, opts, ans] = Q[qi % Q.length];
-      tq.textContent = q; ta.innerHTML = '';
-      opts.forEach((o, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = o;
-        b.addEventListener('click', () => {
-          asked++; if (i === ans) right++;
-          [...ta.children].forEach((x, k) => { x.disabled = true; if (k === ans) x.classList.add('right'); else if (k === i) x.classList.add('wrong'); });
-          score.textContent = `${right} / ${asked}`;
-        });
-        ta.appendChild(b);
-      });
-    };
-    $('#tnext').addEventListener('click', () => { qi++; show(); });
-    show();
-  }
 })();

@@ -68,9 +68,9 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="hero-tag"><span class="live">Open to analyst, data science and solutions roles</span><span>Scottsdale, AZ · remote or relocation</span></p>
+        <p class="hero-tag"><span class="live">Open to data, AI and solutions roles</span><span>Scottsdale, AZ · remote or relocation</span></p>
         <h1>I build the pipeline, the model, and the product people use.</h1>
-        <p class="hero-lede">I'm Reed Interdonato, a Data Analytics Engineer at RPOWER POS and a William &amp; Mary Data Science graduate. I write SQL and Python, build Power BI dashboards for leadership, and run five live data products of my own.</p>
+        <p class="hero-lede">I'm Reed Interdonato, a Data Analytics Engineer at RPOWER POS and a William &amp; Mary Data Science graduate. I write SQL and Python, build Power BI dashboards for leadership, build LLM applications on the Claude API, and run five live data products of my own.</p>
         <div class="hero-actions">
           <a class="btn" href="#projects">See the work</a>
           <a class="btn line" href="#launchpad">Open the launchpad</a>
@@ -94,6 +94,7 @@
   <div class="ticker" aria-label="Project numbers">
     <div class="ticker-track">
       <ul>
+        <li><b>5,600+</b><span>job postings scored by an LLM</span></li>
         <li><b>707K</b><span>MLB pitches modeled</span></li>
         <li><b>365</b><span>D-I teams rated daily</span></li>
         <li><b>~30</b><span>predictors per game</span></li>
@@ -103,6 +104,7 @@
         <li><b>2</b><span>MST algorithms, 100% match</span></li>
       </ul>
       <ul aria-hidden="true">
+        <li><b>5,600+</b><span>job postings scored by an LLM</span></li>
         <li><b>707K</b><span>MLB pitches modeled</span></li>
         <li><b>365</b><span>D-I teams rated daily</span></li>
         <li><b>~30</b><span>predictors per game</span></li>
@@ -128,7 +130,7 @@
       </div>
       <figure class="fig rv" aria-labelledby="figCap">
         <div class="fig-head">
-          <span class="caps" id="figCap">Fig. 01 · MLB pitch shapes, 2025</span>
+          <span class="caps" id="figCap">Fig. 02 · MLB pitch shapes, 2025</span>
           <span class="caps muted" id="figN">n = 1,940</span>
         </div>
         <div class="fig-canvas" id="figCanvas">
@@ -161,7 +163,7 @@
     <div class="sec-head">
       <div class="idx"><b>01 / Launchpad</b><span class="mono muted">Everything, live</span></div>
       <h2 class="rv">Every product, one click away</h2>
-      <p class="lede rv d1">Five live products and one library. Open any of them right here without leaving the page, or jump to the case study behind it.</p>
+      <p class="lede rv d1">Five live products, one library and one private AI tool. Open any of them right here without leaving the page, or jump to the case study behind it.</p>
     </div>
 
     <ol class="pad-list" id="padList">
@@ -212,6 +214,13 @@
         <div class="pad-stack"><span class="st repo">Repository</span><br>C++ · STL · Union-find</div>
         <div class="pad-act"><a class="btn line" href="https://github.com/rinterdonatos/Minimum-Spanning-Tree" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="#proj-4">Demo ↓</a></div>
       </li>
+      <li class="pad-row rv" data-shot="" data-name="Job Engine">
+        <span class="pad-num">07</span>
+        <div class="pad-name">Job Engine<small>private tool</small></div>
+        <p class="pad-desc">An LLM pipeline on the Claude API that pulls postings from 98 career boards and the major job sites, then scores each one for fit.</p>
+        <div class="pad-stack"><span class="st repo">Private · in daily use</span><br>Claude API · Pydantic · FastAPI · SQLite</div>
+        <div class="pad-act"><a class="btn" href="#proj-ai">Case ↓</a></div>
+      </li>
     </ol>
   </div>
 </section>
@@ -240,17 +249,72 @@
 <section class="band white" id="projects">
   <div class="wrap">
     <div class="sec-head">
-      <div class="idx"><b>02 / Selected work</b><span class="mono muted">6 case studies</span></div>
+      <div class="idx"><b>02 / Selected work</b><span class="mono muted">7 case studies</span></div>
       <h2 class="rv">Selected work</h2>
       <p class="lede rv d1">Each of these is built, shipped and running. The problem, what I made, the tools, and what came out of it.</p>
     </div>
 
+    <!-- ---------- AI: JOB ENGINE ---------- -->
+    <article class="case" id="proj-ai">
+      <div class="case-top">
+        <span class="case-no">01</span>
+        <h3 class="case-title rv">Job Engine</h3>
+        <p class="case-sub">An LLM pipeline that finds and ranks jobs</p>
+        <div class="case-links"><span class="caps muted">Private tool · not public</span></div>
+        <p class="domain caps">AI engineering · Claude API · structured outputs</p>
+      </div>
+
+      <div class="split">
+        <div class="l7 rv">
+          <div class="diagram" style="margin-top:0">
+            <div class="diagram-head"><h3>How a posting becomes a ranked match</h3><span class="caps muted">Fig. 03 · LLM pipeline</span></div>
+            <div class="scroller">
+            <svg viewBox="-2 0 768 330" role="img" aria-label="Diagram: postings from 98 company career boards and the major job sites are collected into SQLite, filtered, scored for fit by a small model that returns validated structured output, and ranked; a model router sends only harder tasks to a frontier model and tracks token spend.">
+              <text class="col-lab" x="0" y="14">COLLECT</text><text class="col-lab" x="200" y="14">STORE</text><text class="col-lab" x="390" y="14">SCORE</text><text class="col-lab" x="590" y="14">RANK</text>
+              <g class="node"><rect x="0" y="34" width="170" height="54"/><text x="12" y="57">98 career boards</text><text class="s" x="12" y="74">company sites</text></g>
+              <g class="node"><rect x="0" y="104" width="170" height="54"/><text x="12" y="127">Major job sites</text><text class="s" x="12" y="144">search results</text></g>
+              <path class="wire" d="M170 61 C 185 61, 185 96, 200 96 M170 131 C 185 131, 185 96, 200 96"/><path class="flow" d="M170 61 C 185 61, 185 96, 200 96 M170 131 C 185 131, 185 96, 200 96"/>
+              <g class="node acc"><rect x="200" y="62" width="160" height="68"/><text x="214" y="88">SQLite</text><text class="s" x="214" y="106">59,000+ postings</text><text class="s" x="214" y="121">deduped, filtered</text></g>
+              <path class="wire" d="M360 96 H 390"/><path class="flow" d="M360 96 H 390"/>
+              <g class="node hot"><rect x="390" y="56" width="170" height="80"/><text x="404" y="82">LLM fit score</text><text class="s" x="404" y="100">small model, high volume</text><text class="s" x="404" y="116">Pydantic-validated JSON</text></g>
+              <path class="wire" d="M560 96 H 590"/><path class="flow" d="M560 96 H 590"/>
+              <g class="node acc"><rect x="590" y="62" width="170" height="68"/><text x="604" y="88">Ranked shortlist</text><text class="s" x="604" y="106">5,600+ scored so far</text><text class="s" x="604" y="121">reasons attached</text></g>
+              <path class="wire" d="M475 136 V 220"/>
+              <g class="node"><rect x="330" y="220" width="290" height="72"/><text x="344" y="246">Model router</text><text class="s" x="344" y="264">frontier model only where quality matters</text><text class="s" x="344" y="279">token spend tracked per task</text></g>
+              <g class="node"><rect x="40" y="220" width="250" height="72"/><text x="54" y="246">14 Pydantic schemas</text><text class="s" x="54" y="264">every call returns typed fields,</text><text class="s" x="54" y="279">never free text</text></g>
+            </svg>
+            </div>
+          </div>
+          <div class="code" aria-label="Simplified example of a structured-output schema"><span class="c"># one of the 14 schemas, simplified for this page</span>
+<span class="k">class</span> <span class="n">FitScore</span>(BaseModel):
+    score:    int = Field(ge=<span class="n">0</span>, le=<span class="n">100</span>)
+    reasons:  list[str]        <span class="c"># why it fits</span>
+    concerns: list[str]        <span class="c"># what doesn't</span>
+
+<span class="c"># the model must return this shape, or the call is rejected and retried</span></div>
+        </div>
+        <div class="r5 rv d1">
+          <div class="nums" style="grid-template-columns:1fr 1fr;margin-top:0;border-top:1px solid var(--ink)">
+            <div><b>59,000+</b><span>postings collected so far</span></div>
+            <div><b>5,600+</b><span>postings scored for fit by an LLM</span></div>
+            <div><b>14</b><span>Pydantic schemas for structured output</span></div>
+            <div><b>~40x</b><span>cheaper per score with a small model</span></div>
+          </div>
+          <div class="spec" style="grid-template-columns:1fr;margin-top:28px">
+            <div><h4>Problem</h4><p>Job boards are noisy: tens of thousands of postings, most a poor fit, and reading each one by hand doesn't scale.</p></div>
+            <div style="padding-left:0;border-left:0;margin-top:18px;border-top:1px solid var(--rule)"><h4>What I built</h4><p>A Python pipeline that collects postings into SQLite, filters them, and has <strong>Claude score each one for fit</strong> with validated, structured output. A router keeps the high-volume work on a small model and tracks token spend per task.</p></div>
+            <div style="padding-left:0;border-left:0;margin-top:18px;border-top:1px solid var(--rule)"><h4>Stack</h4><ul class="stack"><li>Python</li><li>Claude API</li><li>Pydantic</li><li>FastAPI</li><li>SQLite</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <!-- ---------- 01 MOUND HQ ---------- -->
     <article class="case" id="proj-0">
       <div class="case-top">
-        <span class="case-no">01</span>
+        <span class="case-no">02</span>
         <h3 class="case-title rv">Mound HQ</h3>
-        <p class="case-sub">player development &amp; recruiting</p>
+        <p class="case-sub">Player development &amp; recruiting</p>
         <div class="case-links">
           <a class="go" href="https://moundhq.com" target="_blank" rel="noopener">Live site <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://moundhq.com" data-open-name="Mound HQ">Open here <span class="arr">⧉</span></button>
@@ -277,7 +341,7 @@
       </div>
 
       <div class="diagram rv">
-        <div class="diagram-head"><h3>How data moves through Mound HQ</h3><span class="caps muted">Fig. 02 · system</span></div>
+        <div class="diagram-head"><h3>How data moves through Mound HQ</h3><span class="caps muted">Fig. 04 · system</span></div>
         <div class="scroller">
         <svg viewBox="0 0 1200 300" role="img" aria-label="Diagram: TrackMan, HitTrax, Blast and video flow into an import step, then into each program's private site, then into player timelines and an opt-in recruiting feed that college coaches search.">
           <text class="col-lab" x="0" y="14">SOURCES</text><text class="col-lab" x="290" y="14">INGEST</text><text class="col-lab" x="560" y="14">TENANT</text><text class="col-lab" x="830" y="14">OUTPUT</text><text class="col-lab" x="1060" y="14">AUDIENCE</text>
@@ -304,9 +368,9 @@
     <!-- ---------- 02 ROCK FIGHT ---------- -->
     <article class="case" id="proj-rockfight">
       <div class="case-top">
-        <span class="case-no">02</span>
+        <span class="case-no">03</span>
         <h3 class="case-title rv">Rock Fight Hoops</h3>
-        <p class="case-sub">ratings &amp; predictions</p>
+        <p class="case-sub">Ratings &amp; predictions</p>
         <div class="case-links">
           <a class="go" href="https://rockfightsports.com" target="_blank" rel="noopener">Live site <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://rockfightsports.com" data-open-name="Rock Fight Hoops">Open here <span class="arr">⧉</span></button>
@@ -346,7 +410,7 @@
       </div>
 
       <div class="diagram rv">
-        <div class="diagram-head"><h3>The model, end to end</h3><span class="caps muted">Fig. 03 · pipeline</span></div>
+        <div class="diagram-head"><h3>The model, end to end</h3><span class="caps muted">Fig. 05 · pipeline</span></div>
         <div class="scroller">
         <svg viewBox="0 0 1200 320" role="img" aria-label="Diagram: game results are adjusted for opponent, venue and pace, blended with Torvik, KenPom and NET into a power rating, fed to a regression with about 30 predictors, which produces daily projections graded against Vegas, a matchup simulator and bracketology.">
           <text class="col-lab" x="0" y="14">INPUTS</text><text class="col-lab" x="290" y="14">RATING</text><text class="col-lab" x="560" y="14">MODEL</text><text class="col-lab" x="860" y="14">PUBLISHED DAILY</text>
@@ -372,7 +436,7 @@
     <!-- ---------- 03 PITCH SHAPE LAB ---------- -->
     <article class="case" id="proj-2">
       <div class="case-top">
-        <span class="case-no">03</span>
+        <span class="case-no">04</span>
         <h3 class="case-title rv">Pitch Shape Lab</h3>
         <p class="case-sub">Stuff+ &amp; MLB comps</p>
         <div class="case-links">
@@ -415,7 +479,7 @@
       </div>
 
       <div class="diagram rv">
-        <div class="diagram-head"><h3>Before → after</h3><span class="caps muted">Fig. 04 · v1 vs. v2</span></div>
+        <div class="diagram-head"><h3>Before → after</h3><span class="caps muted">Fig. 06 · v1 vs. v2</span></div>
         <div class="diptych">
           <figure>
             <figcaption class="mono"><b>v1 · original</b><span>440-pitch hand-built list</span></figcaption>
@@ -434,9 +498,9 @@
     <!-- ---------- 04 GOLF ---------- -->
     <article class="case" id="proj-1">
       <div class="case-top">
-        <span class="case-no">04</span>
+        <span class="case-no">05</span>
         <h3 class="case-title rv">Golf Trip Scoring</h3>
-        <p class="case-sub">&amp; live payouts</p>
+        <p class="case-sub">Live scoring and payouts for a 15-player trip</p>
         <div class="case-links">
           <a class="go" href="https://golf-scoring-app-three.vercel.app/" target="_blank" rel="noopener">Live app <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://golf-scoring-app-three.vercel.app/" data-open-name="Golf Trip Scoring">Open here <span class="arr">⧉</span></button>
@@ -470,7 +534,7 @@
           </div>
         </div>
         <div class="r7 diagram rv d1" style="margin-top:0">
-          <div class="diagram-head"><h3>One entry, four games</h3><span class="caps muted">Fig. 05 · fan-out</span></div>
+          <div class="diagram-head"><h3>One entry, four games</h3><span class="caps muted">Fig. 07 · fan-out</span></div>
           <div class="scroller"><svg viewBox="0 0 700 300" role="img" aria-label="Diagram: one score entry syncs through Firebase into four games at once (skins, net low round, low total for the week and a rolling hole-in-one pot), which feed a live leaderboard and money tracker on 15 phones.">
             <g class="node hot"><rect x="0" y="122" width="150" height="56"/><text x="14" y="146">Score entry</text><text class="s" x="14" y="163">hole by hole</text></g>
             <path class="wire" d="M150 150 H 205"/><path class="flow" d="M150 150 H 205"/>
@@ -491,9 +555,9 @@
     <!-- ---------- 05 REVIEWDLE ---------- -->
     <article class="case" id="proj-3">
       <div class="case-top">
-        <span class="case-no">05</span>
+        <span class="case-no">06</span>
         <h3 class="case-title rv">Reviewdle</h3>
-        <p class="case-sub">guess the movie</p>
+        <p class="case-sub">Guess the movie</p>
         <div class="case-links">
           <a class="go" href="https://reviewdle.live" target="_blank" rel="noopener">Play it <span class="arr ne">↗</span></a>
           <button class="go" style="background:none;border:0;cursor:pointer" data-open-url="https://reviewdle.live" data-open-name="Reviewdle">Play here <span class="arr">⧉</span></button>
@@ -529,9 +593,9 @@
     <!-- ---------- 06 MST ---------- -->
     <article class="case" id="proj-4">
       <div class="case-top">
-        <span class="case-no">06</span>
+        <span class="case-no">07</span>
         <h3 class="case-title rv">Minimum Spanning Tree</h3>
-        <p class="case-sub">library, in C++</p>
+        <p class="case-sub">A graph algorithms library in C++</p>
         <div class="case-links">
           <a class="go" href="https://github.com/rinterdonatos/Minimum-Spanning-Tree" target="_blank" rel="noopener">GitHub repo <span class="arr ne">↗</span></a>
         </div>
@@ -541,7 +605,7 @@
         <div class="l7 rv">
           <div class="mst" id="mst">
             <div class="mst-bar">
-              <span class="caps muted">Fig. 06 · try it, same graph, both algorithms</span>
+              <span class="caps muted">Fig. 08 · try it, same graph, both algorithms</span>
               <div class="btns">
                 <button class="btn" data-run="kruskal">Run Kruskal's</button>
                 <button class="btn line" data-run="prim">Run Prim's</button>
@@ -594,7 +658,7 @@
         </ol>
 
         <div class="diagram rv" style="margin-top:44px">
-          <div class="diagram-head"><h3>How the work flows</h3><span class="caps muted">Fig. 07 · process, not company data</span></div>
+          <div class="diagram-head"><h3>How the work flows</h3><span class="caps muted">Fig. 09 · process, not company data</span></div>
           <div class="scroller">
           <svg viewBox="0 0 920 150" role="img" aria-label="Diagram: revenue history goes through SQL and Python extraction, cleaning and validation, into a database in the internal web app, into Power BI dashboards for the leadership team.">
             <g class="node"><rect x="0" y="40" width="150" height="62"/><text x="12" y="64">Revenue history</text><text class="s" x="12" y="82">units · partners</text></g>
@@ -661,7 +725,7 @@
       <div><h3>Languages <span>01</span></h3><ul><li>Python<small>daily</small></li><li>SQL<small>daily</small></li><li>R</li><li>C++<small>MST</small></li><li>.NET</li><li>JavaScript<small>Reviewdle</small></li></ul></div>
       <div><h3>Data &amp; ML <span>02</span></h3><ul><li>pandas · NumPy</li><li>scikit-learn<small>Stuff+</small></li><li>Statistical modeling</li><li>ETL / data validation</li><li>PyTorch<small>coursework</small></li></ul></div>
       <div><h3>Visualization &amp; BI <span>03</span></h3><ul><li>Power BI<small>daily</small></li><li>Tableau</li><li>Plotly</li><li>matplotlib · seaborn</li></ul></div>
-      <div><h3>AI engineering <span>04</span></h3><ul><li>Claude API</li><li>LLM-powered apps</li><li>Prompt engineering</li><li>Claude Code</li><li>GitHub Copilot<small>daily</small></li></ul></div>
+      <div><h3>AI engineering <span>04</span></h3><ul><li>Claude API<small>Job Engine</small></li><li>Structured outputs<small>Pydantic</small></li><li>LLM validation &amp; guardrails</li><li>Model routing &amp; cost tracking</li><li>Prompt design</li><li>GitHub Copilot<small>daily</small></li></ul></div>
       <div><h3>Web &amp; product <span>05</span></h3><ul><li>Next.js<small>golf</small></li><li>Firebase<small>golf</small></li><li>FastAPI · REST</li><li>Playwright</li><li>HTML / CSS</li></ul></div>
       <div><h3>Workflow <span>06</span></h3><ul><li>Git · GitHub</li><li>Vercel · GitHub Pages</li><li>Excel</li></ul></div>
     </div>
@@ -673,7 +737,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="idx"><b>05 / About</b><span class="mono muted">The person</span></div>
-      <h2 class="rv">Pitcher, golfer, data person</h2>
+      <h2 class="rv">Pitcher, golfer, trivia regular, movie fan</h2>
     </div>
 
     <div class="about-intro">
@@ -691,7 +755,8 @@
 
     <div class="life">
       <figure class="life-photo rv">
-        <img src="assets/img/golf-trip.webp" alt="Reed Interdonato and his group on a coastal golf green, the ocean behind them" width="900" height="1600" loading="lazy">
+        <img src="assets/img/golf-trip.webp" alt="Reed Interdonato and his group on a green at Pebble Beach, the ocean behind them" width="900" height="1600" loading="lazy">
+        <span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.3A2.3 2.3 0 1 1 6 3.7a2.3 2.3 0 0 1 0 4.6z"/></svg>Pebble Beach, California</span>
         <figcaption><span class="chip">Off the clock</span><b>On the course</b><span>Golf is where most of my free time goes.</span></figcaption>
       </figure>
 
@@ -708,13 +773,42 @@
           <p>Right-handed pitcher at William &amp; Mary and a 4x CAA Commissioner's Academic Honor Roll pick. Now I coach pitchers at Paradise Valley High School.</p>
           <a class="go" href="https://tribeathletics.com/sports/baseball/roster/reed-interdonato/17820" target="_blank" rel="noopener">W&amp;M roster page <span class="arr ne">↗</span></a>
         </article>
-        <article class="life-card trivia rv d2" id="trivia">
-          <p class="off-no">Trivia</p>
-          <h3>Try a round</h3>
-          <p class="tq" id="tq">Loading question…</p>
-          <div class="ta" id="ta"></div>
-          <div class="tfoot"><span id="tscore">0 / 0</span><button id="tnext" type="button">Next question →</button></div>
+        <article class="life-card movies rv d2">
+          <p class="off-no">Movies</p>
+          <h3>Big movie fan</h3>
+          <p>I love watching movies, talking about them afterwards and learning how they get made. I even built a daily movie game around it.</p>
+          <a class="reviewdle-link" href="https://reviewdle.live" target="_blank" rel="noopener">
+            <img src="assets/img/reviewdle-preview.webp" alt="" width="1200" height="630" loading="lazy">
+            <span><b>Play Reviewdle</b> Guess the movie from its reviews ↗</span>
+          </a>
         </article>
+      </div>
+    </div>
+
+    <div class="jep rv" id="trivia">
+      <div class="jep-head">
+        <div>
+          <p class="off-no">Trivia night</p>
+          <h3>I play trivia every week. Your turn.</h3>
+          <p class="muted">I love the competition and the chance to test what I know across every subject. Pick a category and a value; right answers add the points, wrong ones take them away.</p>
+        </div>
+        <div class="jep-score" aria-live="polite"><span>Your score</span><b id="jScore">0</b><small id="jLeft">9 clues left</small></div>
+      </div>
+      <div class="jep-board" id="jBoard" role="grid" aria-label="Trivia board"></div>
+      <div class="jep-clue" id="jClue" role="dialog" aria-modal="false" aria-labelledby="jQ" hidden>
+        <div class="jep-clue-in">
+          <p class="jep-meta" id="jMeta"></p>
+          <p class="jep-q" id="jQ"></p>
+          <div class="jep-opts" id="jOpts"></div>
+          <p class="jep-result" id="jRes" aria-live="assertive"></p>
+          <button class="btn" type="button" id="jBack" hidden>Back to the board</button>
+        </div>
+      </div>
+      <div class="jep-final" id="jFinal" hidden>
+        <p class="off-no">Final score</p>
+        <b id="jFinalScore">0</b>
+        <p id="jFinalMsg"></p>
+        <button class="btn" type="button" id="jAgain">Play again</button>
       </div>
     </div>
 
@@ -795,5 +889,6 @@
 
 <script src="js/site.js" defer></script>
 <script src="js/golf.js" defer></script>
+<script src="js/trivia.js" defer></script>
 </body>
 </html>
