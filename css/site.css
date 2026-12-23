@@ -802,3 +802,118 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; color: var(--ink
 
 /* the overlays use display:grid, so [hidden] must win explicitly */
 .jep-clue[hidden], .jep-final[hidden] { display: none; }
+
+.flow-m { display: none; }
+@keyframes flow-down { to { background-position: 0 8px; } }
+
+/* ==========================================================================
+   PHONES: one centered column that fits the screen exactly.
+   Lists, code, tables and quiz answers stay left-aligned so they read easily.
+   ========================================================================== */
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; overflow-x: clip; }
+  .go { max-width: 100%; line-height: 1.35; }
+
+  /* even spacing */
+  .band { padding: 64px 0; }
+  .figband { padding-bottom: 0; }
+  .sec-head { margin-bottom: 36px; gap: 14px; }
+  .case { padding: 56px 0; }
+  .contact { padding: 72px 0 32px; }
+  .timeline, .life, .putt, .jep, .contact-grid { margin-top: 48px; }
+
+  /* section headings */
+  .sec-head, .fig-copy, .case-top, .diagram-head, .about-intro, .job-meta, .tl { text-align: center; }
+  .sec-head .idx { flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+  .sec-head p.lede { margin: 0 auto; }
+  .diagram-head { flex-direction: column; align-items: center; gap: 6px; }
+
+  /* hero */
+  .hero-copy { text-align: center; }
+  .hero-tag { justify-content: center; margin-bottom: 22px; }
+  .hero h1, .hero-lede { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; margin-top: 28px; }
+  .hero-actions .btn { flex: 1 1 140px; justify-content: center; padding-left: 12px; padding-right: 12px; }
+  .hero-actions .go { margin: 0; }
+  .hero-photos { width: 100%; max-width: 360px; margin: 32px auto 0; padding: 0 0 44px; }
+  .hp-now { left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); }
+
+  /* launchpad */
+  .pad-row { text-align: center; justify-items: center; }
+  .pad-act { justify-content: center; }
+
+  /* case studies */
+  .case-links { justify-self: center; justify-content: center; }
+  .stage { padding: 44px 14px 18px; }
+  .stage .caption { left: 14px; right: 14px; text-align: center; }
+  .stage .comp-mound { padding-top: 0; }
+  .comp-golf .stack-frames { margin-bottom: 0; }
+  .spec { text-align: center; }
+  .spec ul.stack { justify-content: center; }
+  .nums { grid-template-columns: 1fr 1fr; text-align: center; }
+  .nums > div { padding: 18px 8px 4px; }
+  .src { text-align: center; }
+  .tabs, .tiles, .slicers { justify-content: center; }
+  .tab-note { margin-left: auto; margin-right: auto; text-align: center; }
+  .fig-foot, .legend, .mst-bar, .mst-bar .btns { justify-content: center; }
+
+  /* diagrams: a stacked version of the same flow, nothing to swipe */
+  .diagram .scroller { display: none; }
+  .flow-m { display: block; list-style: none; margin: 0; padding: 0; }
+  .flow-m > li + li { margin-top: 8px; padding-top: 34px; position: relative; }
+  .flow-m > li + li::before {
+    content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 26px; margin-left: -1px;
+    background: linear-gradient(var(--vermilion) 50%, transparent 50%) 0 0 / 2px 8px; animation: flow-down .8s linear infinite;
+  }
+  .flow-lab { display: block; margin-bottom: 8px; text-align: center; font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .flow-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .flow-node { background: var(--paper-3); border: 1px solid var(--ink); padding: 11px 10px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .flow-node:last-child:nth-child(odd), .flow-node.hot:first-child { grid-column: 1 / -1; }
+  .flow-node.hot:first-child ~ .flow-node { grid-column: auto; }
+  .flow-node b { font: 600 14.5px/1.3 var(--display); }
+  .flow-node span { margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+  .flow-node.acc { border-color: var(--vermilion); }
+  .flow-node.hot { background: var(--ink); color: var(--paper); }
+  .flow-node.hot span { color: #CFC7B6; }
+
+  /* code wraps instead of scrolling */
+  .code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; font-size: 11.5px; padding: 16px 14px; }
+
+  /* these override inline or later desktop columns */
+  .spec { grid-template-columns: 1fr !important; }
+  .spec > div, .spec > div + div { padding: 16px 0 0 !important; border-left: 0; }
+  .spec > div + div { margin-top: 18px; border-top: 1px solid var(--rule); }
+  .nums > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .split p { text-align: center; }
+  .life-cards { grid-template-columns: minmax(0, 1fr); }
+  .jep-cat { min-height: 56px; display: grid; place-items: center; }
+
+  /* toolkit, about, contact */
+  .kit > div, .kit > div:nth-child(even) { padding: 20px 0 24px; text-align: center; }
+  .kit h3 { justify-content: center; gap: 10px; }
+  .portrait { margin: 0 auto; }
+  .facts div, .facts div:nth-child(even) { padding-left: 0; padding-right: 0; }
+  .life-card:not(.trivia), .putt-head, .jep-head { text-align: center; }
+  .life-card .go { align-self: center; }
+  .putt-head, .putt-foot, .putt-btns { justify-content: center; }
+  .contact .wrap { text-align: center; }
+  .contact h2 { max-width: none; }
+  .contact .mail { font-size: clamp(17px, 5.6vw, 24px); word-break: normal; overflow-wrap: anywhere; }
+  footer .wrap { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+}
+
+/* phone + tablet menu: a blurred bar traps the full-screen menu inside itself, so use a solid bar here */
+@media (max-width: 900px) {
+  .nav, .nav.scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav.scrolled { background: color-mix(in srgb, var(--paper) 97%, transparent); }
+  .sheet { height: 100vh; height: 100dvh; bottom: auto; overflow-y: auto; }
+  .sheet .sheet-foot { padding-top: 24px; }
+  .sheet .sheet-foot a { font: 600 16px/1.35 var(--sans); letter-spacing: 0; padding: 10px 0; }
+  .mark, .menu-btn { white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .sheet a { justify-content: center; }
+  .sheet ol a { font-size: clamp(26px, 7.5vw, 34px); padding: 12px 0; }
+  .sheet .sheet-foot { flex-direction: column; align-items: center; gap: 4px; }
+}
+@media (max-width: 350px) { .mark span { display: none; } }
